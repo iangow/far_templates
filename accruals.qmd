@@ -318,12 +318,12 @@ acc_data <-
   ungroup() |>
   collect() |>
   arrange(gvkey, datadate) |>
+  filter(!finance, !is.na(acc)) |>
   mutate(acc_decile = ntile(acc, 10),
          earn_decile = ntile(earn, 10),
          cfo_decile = ntile(cfo, 10),
          lead_earn_decile = ntile(lead_earn, 10),
-         sic2 = str_sub(as.character(sic), 1, 2)) |>
-  filter(!finance, !is.na(acc))
+         sic2 = str_sub(as.character(sic), 1, 2))
 
 ccm_link <-
   ccmxpf_lnkhist |>
