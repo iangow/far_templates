@@ -1,6 +1,6 @@
 ---
 title: "Exercise template for 'Financial statements: A second look'"
-author: Ian Gow
+author: Your name
 format: html
 bibliography: book.bib
 ---

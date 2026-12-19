@@ -1,3 +1,9 @@
+---
+author: Your name
+format: html
+bibliography: book.bib
+---
+
 # Template for 'Natural experiments revisited' {#sec-natural-revisited}
 
 ```{r}

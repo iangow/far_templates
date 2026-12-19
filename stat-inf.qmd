@@ -1,6 +1,6 @@
 ---
 title: "Exercise template for 'Statistical inference'"
-author: Ian Gow
+author: Your name
 format: html
 bibliography: book.bib
 ---

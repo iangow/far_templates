@@ -21,13 +21,6 @@ library(lubridate)
 library(stringr)
 ```
 
-```{r}
-#| include: false
-#| eval: false
-# Set DATA_DIR only if it is not already configured on your computer.
-Sys.setenv(DATA_DIR = "~/Dropbox/pq_data")
-```
-
 ## Stock splits
 
 ### Discussion question

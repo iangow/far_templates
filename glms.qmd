@@ -376,7 +376,7 @@ dbDisconnect(db)
 #| results: false
 #| eval: !expr build_inputs
 #| cache: false
-db <- dbConnect(duckdb::duckdb())
+db <- dbConnect(RPostgres::Postgres())
 
 trading_dates <- 
   get_trading_dates(db) |>

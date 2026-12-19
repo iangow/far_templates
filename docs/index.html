@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R chapter templates · Empirical Research in Accounting</title>
+  <meta name="description" content="Find the Quarto template, R packages and data for each chapter of the R edition of Empirical Research in Accounting.">
+  <script>
+    // Use the same preference as the book, before the first paint.
+    const themeKey = "quarto-color-scheme";
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    let preference;
+    try { preference = localStorage.getItem(themeKey); } catch {}
+    document.documentElement.classList.toggle("dark",
+      preference ? preference === "alternate" : systemDark.matches);
+  </script>
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://iangow.github.io/far_book/">
+      <svg width="37" height="35" viewBox="0 0 38 34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 9Q12 4 2 6v22q9-2 17 2 8-4 17-2V6Q26 4 19 9v21"/>
+        <path d="M6 11q5-.5 9 1.5M6 16q5-.5 9 1.5M6 21q5-.5 9 1.5M23 12.5q4-2 9-1.5M23 17.5q4-2 9-1.5M23 22.5q4-2 9-1.5"/>
+      </svg>
+      <span>Empirical Research in Accounting<small>R edition</small></span>
+    </a>
+    <nav aria-label="Guide">
+      <a href="#chapter">Chapters</a>
+      <a href="#setup">Setup</a>
+      <a href="#before-class">Exercises</a>
+      <a href="#help">Help</a>
+      <button id="theme" type="button" title="Toggle dark mode" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true">
+          <rect x="1" y="1" width="28" height="16" rx="8" stroke="currentColor" fill="none" stroke-width="1.7"/>
+          <circle cx="9" cy="9" r="5" fill="currentColor"/>
+        </svg>
+      </button>
+      <a class="primary feedback" href="https://github.com/iangow/far_templates/issues/new"
+         title="Report an issue or suggest an improvement on GitHub" aria-describedby="feedback-note">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/>
+          <path d="M8 9h8M8 13h5"/>
+        </svg>
+        Give feedback
+      </a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Chapter templates</h1>
+    <p>Open a Quarto template alongside the book. Run the R code as you read, write your own answers and render a document for class or your own review.</p>
+    <div class="actions">
+      <a class="primary" href="https://github.com/iangow/far_templates/archive/refs/heads/main.zip">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>
+        Download all templates (ZIP)
+      </a>
+      <a href="#first">Set up your computer ↓</a>
+    </div>
+    <p class="muted">Download once. Open <code>far_templates.Rproj</code> for every chapter.</p>
+  </div>
+
+  <div class="sidebar">
+    <aside id="chapter" aria-label="Chapter guide">
+      <label for="choice">Find your chapter</label>
+      <!-- Generated package and table lists. See scripts/check_data_manifest.R. -->
+      <select id="choice" disabled>
+        <optgroup label="Foundations">
+          <option value="r-intro" data-packages="dplyr forcats ggplot2 lubridate tidyr">2. Describing data</option>
+          <option value="reg-basics" data-packages="dplyr fixest ggplot2 kableExtra modelsummary tidyr">3. Regression fundamentals</option>
+          <option value="causal-inf" data-packages="dplyr ggplot2 modelsummary">4. Causal inference</option>
+          <option value="stat-inf" data-packages="dplyr fixest ggplot2 kableExtra modelsummary plm purrr sandwich tidyr">5. Statistical inference</option>
+          <option value="fin-state" data-packages="DBI dplyr duckdb ggplot2" data-pg-packages="DBI RPostgres dplyr ggplot2" data-tables="comp.company comp.funda">6. Financial statements: A first look</option>
+          <option value="identifiers" data-packages="DBI dbplyr dplyr duckdb ggplot2 kableExtra lubridate" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 kableExtra lubridate" data-tables="comp.company comp.funda crsp.ccmxpf_lnkhist crsp.dsf crsp.dsi crsp.msf crsp.msi crsp.stocknames">7. Linking databases</option>
+          <option value="fin-state-reprise" data-packages="DBI dbplyr dplyr duckdb ggplot2" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2" data-tables="comp.company comp.funda">8. Financial statements: A second look</option>
+          <option value="web-data" data-packages="dplyr lubridate pdftools readr readxl stringr tidyr">9. Importing data</option>
+        </optgroup>
+        <optgroup label="Capital Markets Research">
+          <option value="ffjr" data-packages="DBI dbplyr dplyr duckdb ggplot2 lubridate purrr stringr tidyr" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 lubridate purrr stringr tidyr" data-tables="crsp.dsedist crsp.msf crsp.msi crsp.stocknames">10. FFJR</option>
+          <option value="bb68" data-packages="DBI dbplyr duckdb tidyverse" data-pg-packages="DBI RPostgres dbplyr tidyverse" data-tables="comp.funda comp.fundq crsp.ccmxpf_lnkhist crsp.msf crsp.msi crsp.stocknames">11. Ball and Brown (1968)</option>
+          <option value="beaver68" data-packages="DBI dbplyr dplyr duckdb ggplot2 lubridate tidyr" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 lubridate tidyr" data-tables="comp.fundq crsp.ccmxpf_lnkhist crsp.dsf crsp.dsi crsp.stocknames">12. Beaver (1968)</option>
+          <option value="event-studies" data-packages="DBI dbplyr dplyr duckdb ggplot2 modelsummary" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 modelsummary" data-tables="comp.idx_daily crsp.dsedelist crsp.dsf crsp.dsi crsp.erdport1 crsp.stocknames">13. Event studies</option>
+          <option value="pead" data-packages="DBI dbplyr digest dplyr duckdb furrr ggplot2 lubridate modelsummary purrr stringr tidyr" data-pg-packages="DBI RPostgres dbplyr digest dplyr furrr ggplot2 lubridate modelsummary purrr stringr tidyr" data-tables="comp.company comp.funda comp.fundq crsp.ccmxpf_lnkhist crsp.dsedelist crsp.dsf crsp.dsi crsp.erdport1">14. Post-earnings announcement drift</option>
+          <option value="accruals" data-packages="DBI car dbplyr digest dplyr duckdb furrr ggplot2 lubridate modelsummary purrr stringr tidyr" data-pg-packages="DBI RPostgres car dbplyr digest dplyr furrr ggplot2 lubridate modelsummary purrr stringr tidyr" data-tables="comp.company comp.funda crsp.ccmxpf_lnkhist crsp.msf">15. Accruals</option>
+          <option value="earnings-mgt" data-packages="DBI broom dbplyr digest duckdb furrr tidyverse" data-pg-packages="DBI RPostgres broom dbplyr digest furrr tidyverse" data-tables="comp.company comp.funda">16. Earnings management</option>
+        </optgroup>
+        <optgroup label="Causal Inference">
+          <option value="natural" data-packages="dplyr ggplot2">17. Natural experiments</option>
+          <option value="mechanisms" data-packages="">18. Causal mechanisms</option>
+          <option value="natural-revisited" data-packages="DBI broom duckdb fixest furrr modelsummary tidyverse" data-pg-packages="DBI RPostgres broom fixest furrr modelsummary tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dseexchdates crsp.mse crsp.msf crsp.stocknames">19. Natural experiments revisited</option>
+          <option value="iv" data-packages="dplyr fixest modelsummary">20. Instrumental variables</option>
+          <option value="panel-data" data-packages="DBI duckdb fixest modelsummary tidyverse" data-pg-packages="DBI RPostgres fixest modelsummary tidyverse" data-tables="comp.funda compseg.names_seg compseg.seg_customer">21. Panel data</option>
+          <option value="rdd" data-packages="DBI dbplyr digest duckdb fixest modelsummary rdrobust tidyverse" data-pg-packages="DBI RPostgres dbplyr digest fixest modelsummary rdrobust tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dsf ff.factors_daily">22. Regression discontinuity designs</option>
+        </optgroup>
+        <optgroup label="Additional Topics">
+          <option value="glms" data-packages="DBI arrow dbplyr digest duckdb fixest googledrive httr2 lmtest modelsummary rvest sandwich tidyverse" data-pg-packages="DBI RPostgres arrow dbplyr digest duckdb fixest googledrive httr2 lmtest modelsummary rvest sandwich tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dsf crsp.dsi">23. Beyond OLS</option>
+          <option value="extreme-vals" data-packages="DBI dbplyr fixest furrr lmtest modelsummary robustbase sandwich tidyverse">24. Extreme values and sensitivity analysis</option>
+          <option value="psm" data-packages="DBI MatchIt dbplyr digest duckdb fixest modelsummary optmatch tidyverse" data-pg-packages="DBI MatchIt RPostgres dbplyr digest fixest modelsummary optmatch tidyverse" data-tables="comp.funda">25. Matching</option>
+          <option value="prediction" data-packages="DBI digest duckdb furrr future glmnet rpart rpart.plot tidyverse" data-pg-packages="DBI RPostgres digest furrr future glmnet rpart rpart.plot tidyverse" data-tables="comp.funda">26. Prediction</option>
+        </optgroup>
+      </select>
+      <noscript>These instructions cover Chapter 2. The <a href="https://github.com/iangow/far_templates#templates">full list</a> has links for every chapter.</noscript>
+      <fieldset id="source" hidden>
+        <legend>How will you use WRDS data?</legend>
+        <label><input type="radio" name="source" value="duckdb" checked> DuckDB <span>(recommended)</span></label>
+        <label><input type="radio" name="source" value="postgresql"> PostgreSQL</label>
+      </fieldset>
+      <div aria-live="polite">
+        <dl>
+          <dt>Open in RStudio</dt><dd><code data-file>r-intro.qmd</code></dd>
+          <dt>After Render, look for</dt><dd><code data-output>r-intro.html</code></dd>
+        </dl>
+        <p id="data-note">No WRDS data needed.</p>
+        <div id="data-link" hidden>
+          <a href="#data-step" id="table-count">Check local files ↓</a>
+          <pre data-command="check"></pre>
+        </div>
+        <p id="pg-link" hidden><a href="#postgresql">Check your PostgreSQL setup ↓</a></p>
+        <p id="extra" hidden></p>
+        <p id="sec-link" hidden><a href="#sec">Prepare the additional files for Chapter 23 ↓</a></p>
+        <div class="links">
+          <a id="read" href="https://iangow.github.io/far_book/r-intro.html">Read Chapter 2 ↗</a>
+          <a href="#packages">R packages ↓</a>
+        </div>
+      </div>
+      <details id="ai">
+        <summary>Help from an AI assistant</summary>
+        <p id="prompt">Help me set up Chapter <span id="number">2</span> (<span data-file>r-intro.qmd</span>) on my computer using <a href="https://raw.githubusercontent.com/iangow/far_templates/main/AGENTS.md">https://raw.githubusercontent.com/iangow/far_templates/main/AGENTS.md</a></p>
+        <button data-copy="prompt" hidden>Copy request</button>
+        <p class="muted">Follow your course's AI policy. Keep answers, passwords, <code>.Renviron</code> and licensed data private.</p>
+      </details>
+    </aside>
+
+    <aside id="all-data" aria-labelledby="all-title">
+      <h2 id="all-title">All WRDS tables</h2>
+      <p>Using DuckDB for several chapters? After the <a href="#download">one-time setup</a>, you can check all 18 tables at once in the R console.</p>
+      <pre>farr::check_data()</pre>
+      <details>
+        <summary>Download all missing tables</summary>
+        <p>Some files are large. Check the destination and available disk space before downloading.</p>
+        <pre>farr::fetch_data(dry_run = TRUE)</pre>
+        <p>To download the missing tables and check the result, run</p>
+        <pre>farr::fetch_data()
+farr::check_data()</pre>
+        <p>Chapter 23 also needs files from outside WRDS. See <a href="?chapter=glms#sec">Beyond OLS</a>.</p>
+      </details>
+    </aside>
+  </div>
+
+  <div class="guide">
+    <section id="setup">
+      <h2>One-time setup</h2>
+      <p>Start with Chapter 2. It uses data on Australian banks from the <code>farr</code> package, so you can try it without a WRDS account.</p>
+      <details id="first">
+        <summary>Set up RStudio and render your first template</summary>
+        <ol>
+          <li><h3>Install R and RStudio</h3>
+            <p>Install <a href="https://cloud.r-project.org/">R</a>, then <a href="https://posit.co/download/rstudio-desktop/">RStudio Desktop</a>.
+            RStudio includes <a href="https://quarto.org/">Quarto</a>, which turns your code and answers into a document.</p>
+          </li>
+          <li><h3>Open the project</h3>
+            <p><a href="https://github.com/iangow/far_templates/archive/refs/heads/main.zip">Download the ZIP</a> and extract it. On Windows, choose <strong>Extract All</strong>.
+            Double-click <code>far_templates.Rproj</code> in the extracted folder. Look for <code>r-intro.qmd</code> and <code>data_manifest.toml</code> in RStudio's <strong>Files</strong> pane.</p>
+            <p>Keep the files together. If you already have a folder with answers, keep any new download separate.</p>
+          </li>
+          <li><h3>Install the packages for Chapter 2</h3>
+            <p>Paste these lines into the RStudio <strong>Console</strong>. Press Enter and confirm the installation when prompted.</p>
+            <pre>install.packages("pak")
+pak::pak(c("iangow/farr", "knitr", "rmarkdown",
+  "dplyr", "forcats", "ggplot2", "lubridate", "tidyr"))</pre>
+          </li>
+          <li><h3>Render your first document</h3>
+            <p>Open <code>r-intro.qmd</code>, replace <code>Your name here</code> with your name, save and click <strong>Render</strong>.
+            Look for <em>Describing data</em>, your name and the first exercise about <code>cor_alt()</code> in <code>r-intro.html</code>.</p>
+            <p>Once you see them, <a href="#chapter">choose the chapter</a> you want to work on.</p>
+          </li>
+        </ol>
+      </details>
+      <details id="download">
+        <summary>Download WRDS data for DuckDB</summary>
+        <p>We recommend DuckDB for chapters that use WRDS. You download each table once as a Parquet file. After that, you can use it across chapters without connecting to WRDS.</p>
+        <p>Open <code>far_templates.Rproj</code> and run this in the R console. The chapter commands use the development versions of <code>farr</code> and <code>db2pq</code> on GitHub.</p>
+        <pre>pak::pak(c("iangow/farr", "iangow/db2pqr", "RcppTOML", "duckdb"))</pre>
+        <p>If you <a href="#local">already have Parquet files</a>, check those first.
+        For a first download, choose <strong>File → New File → Text File</strong>. Save it as <code>.Renviron</code> next to <code>far_templates.Rproj</code>. If the file already exists, add only the missing settings.</p>
+        <pre>DATA_DIR=./data
+WRDS_ID=your_wrds_username</pre>
+        <p>Replace <code>your_wrds_username</code> with your WRDS username. Leave the first line as it is to keep a <code>data</code> folder inside this project.
+        Save, then choose <strong>Session → Restart R</strong>.</p>
+        <p>For a live login test, run this in the R console.</p>
+        <pre>db2pq::wrds_check_credentials()</pre>
+        <p>Enter your WRDS PostgreSQL password locally if prompted. After a successful test, the prompted password is saved in your PostgreSQL password file.
+        Keep it out of <code>.Renviron</code> and the template. Look for <code>TRUE</code> under <code>ok</code>.</p>
+        <p>Now <a href="#chapter">choose a chapter</a> to get its tables<span id="all-link"> or <a href="#all-data">get all the WRDS tables</a></span>.</p>
+      </details>
+      <details id="local">
+        <summary>I already have Parquet files</summary>
+        <p>Keep your existing <code>DATA_DIR</code> if it points to the folder containing <code>comp</code> and <code>crsp</code>. Open the project and install the <a href="#download">DuckDB packages</a> if needed. Checking files works offline.</p>
+        <pre>db2pq::pq_data_dir_info()</pre>
+        <p>If <code>DATA_DIR</code> is unset, run the command below in the R console. Choose the folder containing the schema folders, then enter <code>project</code> to remember it.</p>
+        <pre>db2pq::pq_data_dir()</pre>
+        <p>To change an existing path, edit <code>DATA_DIR</code> in the project's <code>.Renviron</code> and restart R. On Windows, use forward slashes.
+        <a href="#chapter">Choose your chapter</a> and repeat the check before downloading anything.</p>
+      </details>
+      <details id="postgresql">
+        <summary>My course uses PostgreSQL</summary>
+        <p>If you already connect to WRDS or your instructor has set up a server, choose <strong>PostgreSQL</strong> in the <a href="#chapter">chapter picker</a>.
+        Open the file without <code>-pq</code>. It queries the database directly, so you can skip the WRDS downloads.</p>
+        <p>Use your existing connection settings or follow the <a href="https://iangow.github.io/far_book/intro.html#sec-install">book's PostgreSQL instructions</a>.
+        The templates use <code>RPostgres</code> and the usual <code>PGHOST</code>, <code>PGPORT</code>, <code>PGDATABASE</code> and <code>PGUSER</code> settings.
+        <code>WRDS_ID</code> alone won't set up this connection. Use a PostgreSQL password file and keep credentials out of your answers.</p>
+      </details>
+      <details id="sec" hidden>
+        <summary>Chapter 23 · Prepare the filing data</summary>
+        <p>Both templates for <em>Beyond OLS</em> need <code>DATA_DIR</code>, the quarterly SEC indexes in <code>edgar</code> and four prepared Parquet files in <code>glms</code>.
+        Check for <code>filing_10k_merged</code>, <code>event_dates</code>, <code>trading_dates</code> and <code>liquidity</code>.</p>
+        <p>Follow the book's <a href="https://iangow.github.io/far_book/glms.html#sec-rep-cmplx">data collection steps</a> first.
+        For a routine render, leave <code>build_inputs &lt;- FALSE</code>. Rebuilding inside the template also requires the Loughran–McDonald 10X Summaries CSV at <code>glms/lm_10x_summary.csv</code> under <code>DATA_DIR</code>.
+        Before downloading indexes, replace the example <code>HTTPUserAgent</code> with your organization and email address locally.</p>
+      </details>
+    </section>
+
+    <section id="before-class">
+      <h2>Working through a chapter</h2>
+      <p><a href="#chapter">Choose your chapter</a> and open the book alongside the template. For class, check which questions your instructor has assigned.
+      If you're studying on your own, pick one question and write down what you expect before running the code.
+      <span id="first-question">For example, in Chapter 2, try Exercise 1 and compare your function with R's <code>cor()</code>.</span></p>
+      <ol>
+        <li><h3>Open <code data-file>r-intro.qmd</code></h3>
+          <p>Open the file from your RStudio project. Enter your name on the <code>author</code> line and save.</p>
+          <details id="packages">
+            <summary>Install packages for <span data-chapter>Chapter 2</span></summary>
+            <p>If you haven't done the <a href="#first">first setup</a>, run <code>install.packages("pak")</code> first. Then run this in the R console.</p>
+            <pre id="install">pak::pak(c("iangow/farr", "knitr", "rmarkdown",
+  "dplyr", "forcats", "ggplot2", "lubridate", "tidyr"))</pre>
+          </details>
+          <p id="tex" hidden>This template uses LaTeX. If you need it, install <a href="https://yihui.org/tinytex/">TinyTeX</a> before rendering.</p>
+        </li>
+        <li id="data-step" hidden>
+          <h3>Check the data for <span data-chapter>Chapter 2</span></h3>
+          <p id="tables-intro"></p>
+          <ul id="tables" aria-labelledby="tables-intro"></ul>
+          <p>If this is your first time using WRDS, <a href="#download">set up DuckDB</a> or <a href="#local">locate your existing files</a> first. Then run this offline check in the R console.</p>
+          <pre data-command="check"></pre>
+          <p>Look for <code>present</code> beside each table. For <code>missing</code> files, check the <a href="#local">data folder</a> first. Leave any <code>unreadable</code> files in place and ask for help.</p>
+          <details id="missing">
+            <summary>Download missing tables</summary>
+            <p>Complete the <a href="#download">one-time setup</a>. Preview the files and their destinations without downloading anything.</p>
+            <pre data-command="preview"></pre>
+            <p>If the paths look right, download the missing files and check again.</p>
+            <pre data-command="fetch"></pre>
+          </details>
+          <details>
+            <summary>What if I need newer data?</summary>
+            <p>To check WRDS for newer versions and keep a copy of each file you replace, run the command below. This can change your results. For class, check which version your instructor wants first.</p>
+            <pre data-command="update"></pre>
+          </details>
+        </li>
+        <li id="pg-step" hidden>
+          <h3>Connect to PostgreSQL</h3>
+          <p>Check your <a href="#postgresql">connection settings</a> before running the template. Keep your connection available while you render.</p>
+        </li>
+        <li id="run-step"><h3>Run the code as you read</h3>
+          <p>Start at the top. Use the green arrow in each R chunk to run it. Look at the results in the console or below the chunk.
+          Skip chunks marked <code>#| eval: false</code> unless you need them for an exercise.</p>
+        </li>
+        <li><h3>Write your own answers</h3>
+          <p>Leave a blank line under the question, then write your explanation.
+          <span id="code-tip">Put your R code in a chunk and your explanation outside it.</span></p>
+          <details id="example">
+            <summary>Where do the code and my explanation go?</summary>
+            <div class="sample">
+              <div class="small">In the template</div>
+              <pre>What is the change in price from $40 to $42?
+
+```{r}
+42 - 40
+```
+
+The price rose by two dollars.</pre>
+            </div>
+            <div class="sample paper">
+              <div class="small">After Render</div>
+              <p>What is the change in price from $40 to $42?</p>
+              <pre>42 - 40</pre>
+              <pre>[1] 2</pre>
+              <p>The price rose by two dollars.</p>
+            </div>
+          </details>
+        </li>
+        <li><h3>Check your work</h3>
+          <p>Save <code data-file>r-intro.qmd</code> and click <strong>Render</strong>.
+          Open <code data-output>r-intro.html</code> in the same folder. Check your name, answers and any results you refer to.
+          To continue later, reopen the <code>.qmd</code> file.</p>
+        </li>
+      </ol>
+      <h3 id="submit">Submitting work for a class</h3>
+      <p>Send only the files your instructor requests. Keep the project folder, data, <code>.Renviron</code> and login details private.
+      Code hidden in the output is still in <code data-file>r-intro.qmd</code>.</p>
+      <details id="single">
+        <summary>How do I submit one HTML file?</summary>
+        <p>The usual HTML file may need its companion <code>_files</code> folder. For a single file, open RStudio's <strong>Terminal</strong> in the project and run</p>
+        <pre id="standalone">quarto render r-intro.qmd --to html --embed-resources</pre>
+        <p>Check that the figures appear when you open a copy of <code data-output>r-intro.html</code> in a different folder.</p>
+      </details>
+    </section>
+
+    <section id="help">
+      <h2>Help</h2>
+      <p id="feedback-note">Found a problem or have a suggestion?
+        <a class="feedback" href="https://github.com/iangow/far_templates/issues/new">Give feedback on GitHub</a>.
+        Reports are public. Leave out settings, passwords, data and your answers.</p>
+      <details>
+        <summary>R can't find a package or a chapter command</summary>
+        <p>Open <code>far_templates.Rproj</code>, <a href="#chapter">choose your chapter</a> and install its <a href="#packages">R packages</a>. Restart R after updating packages.
+        The new chapter commands require the GitHub version of <code>farr</code>. The GitHub repository for the R package <code>db2pq</code> is called <code>db2pqr</code>.</p>
+      </details>
+      <details id="doctor">
+        <summary>How can I check my WRDS settings?</summary>
+        <p>For DuckDB, run this offline check in the R console.</p>
+        <pre>db2pq::wrds_doctor()</pre>
+        <p>Check <code>data_dir</code> and <code>source</code>. If the source is <code>cwd</code>, <a href="#local">set your data folder</a>.
+        For a download, check <code>wrds_id_set</code> and <code>wrds_pgpass_entry</code>. To test your login, go to <a href="#download">WRDS setup</a>.</p>
+        <p>If R can't find <code>data_manifest.toml</code>, reopen <code>far_templates.Rproj</code> from the extracted ZIP. A single chapter file doesn't include the manifest.</p>
+      </details>
+      <details>
+        <summary>My code runs in the console but the result is missing</summary>
+        <p>Render starts a new R session. Save every step you need in the template.
+        A chunk marked <code>#| include: false</code> runs without showing its code or results. A chunk marked <code>#| eval: false</code> is skipped.</p>
+      </details>
+      <details>
+        <summary>What if my AI assistant can't open the link?</summary>
+        <p>Paste the text from <a href="https://raw.githubusercontent.com/iangow/far_templates/main/AGENTS.md">AGENTS.md</a> into the chat with your setup request. You can also find it in your templates folder.</p>
+      </details>
+      <p class="muted">Instructors can <a href="mailto:iandgow@gmail.com">contact Ian Gow</a> for suggested solutions.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://iangow.github.io/far_book/">Read the R edition ↗</a>
+    <a href="https://github.com/iangow/far_templates#templates">All template files</a>
+    <a href="https://iangow.github.io/far_book/parquet-wrds.html">Parquet appendix</a>
+    <a href="https://iangow.github.io/era_pl_templates/">Python Polars templates</a>
+  </div>
+</footer>
+<p id="notification" role="status"></p>
+</body>
+</html>

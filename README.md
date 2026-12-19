@@ -1,68 +1,145 @@
-# Quarto templates for [Empirical Research in Accounting: Tools and Methods](https://iangow.github.io/far_book/)
+# Chapter templates for Empirical Research in Accounting
 
-This page provides Quarto templates for use with the course book [Empirical Research in Accounting: Tools and Methods](https://iangow.github.io/far_book/).
+**[Start here](https://iangow.github.io/far_templates/)** · [Download all templates (ZIP)](https://github.com/iangow/far_templates/archive/refs/heads/main.zip) · [Read the book](https://iangow.github.io/far_book/)
 
-To use a template, you will need [Quarto](https://quarto.org).
-A recent installation of [RStudio](https://posit.co/downloads/) will include Quarto.
-See instructions [here](https://iangow.github.io/far_book/intro.html#sec-install) for setting up your computer to use this course book.
+These Quarto templates accompany the R edition of *Empirical Research in Accounting: Tools and Methods*.
+Use the [chapter picker](https://iangow.github.io/far_templates/#chapter) to find your file, the R packages it uses and the data you need.
+You can also open `docs/index.html` in your browser after extracting the ZIP.
 
-To download a template, simply "right click" a link below and save the template on your computer, then open it on your computer.
+## Getting started
 
-For each template provided below, we have prepared suggested solutions (as both executable Quarto files and the PDFs these produce).
-Instructors can contact [Ian Gow](mailto:iandgow@gmail.com) for these solutions.
+1. Install [R](https://cloud.r-project.org/) and [RStudio Desktop](https://posit.co/download/rstudio-desktop/).
+2. Download and extract the ZIP. Open `far_templates.Rproj` in RStudio. Keep the templates, bibliography and `data_manifest.toml` together.
+   If you've already started on your answers, keep new downloads separate.
+3. In the R console, install the packages for Chapter 2.
+
+   ```r
+   install.packages("pak")
+   pak::pak(c("iangow/farr", "knitr", "rmarkdown",
+              "dplyr", "forcats", "ggplot2", "lubridate", "tidyr"))
+   ```
+
+4. Open `r-intro.qmd`, replace `Your name here` with your name, save and click **Render**.
+   Check for your name and the exercise about `cor_alt()` in `r-intro.html`.
+
+Chapters 2–5, 9, 17, 18, 20 and 24 use no WRDS tables.
+Chapter 9 reads files from the web.
+Most templates produce HTML. Chapter 25 produces a PDF.
+
+## Working with WRDS data
+
+We recommend **DuckDB**. The `-pq.qmd` templates read local Parquet files.
+Once you have downloaded a table, you can reuse it across chapters without connecting to WRDS.
+For background, see the [book's Parquet appendix](https://iangow.github.io/far_book/parquet-wrds.html).
+
+In the R console, install the development versions of `farr` and `db2pq` along with the packages for DuckDB and the chapter manifest.
+
+```r
+pak::pak(c("iangow/farr", "iangow/db2pqr", "RcppTOML", "duckdb"))
+```
+
+If you [already have the files](https://iangow.github.io/far_templates/#local), keep your existing `DATA_DIR`.
+If it's unset, run `db2pq::pq_data_dir()` in the R console, choose the folder containing `comp` and `crsp` and enter `project` to store the setting.
+
+For a [first download](https://iangow.github.io/far_templates/#download), add these lines to a text file called `.Renviron` in the project folder.
+Replace the username and restart R. Leave any existing settings you use in place.
+
+```text
+DATA_DIR=./data
+WRDS_ID=your_wrds_username
+```
+
+For example, check the tables for [Chapter 14](https://iangow.github.io/far_templates/?chapter=pead#chapter) and preview any missing files.
+These commands work offline.
+
+```r
+farr::check_data("pead")
+farr::fetch_data("pead", dry_run = TRUE)
+```
+
+If files are missing, check the folder first. Leave unreadable files in place.
+For a first download, run `db2pq::wrds_check_credentials()` and enter your WRDS PostgreSQL password locally if prompted.
+Look for `TRUE` under `ok`. Then run
+
+```r
+farr::fetch_data("pead")
+farr::check_data("pead")
+```
+
+Omit the chapter to [check or download tables for the whole book](https://iangow.github.io/far_templates/#all-data).
+Use `farr::update_data("pead", archive = TRUE)` only if you want to check for newer versions and archive any files you replace.
+For Chapter 23, see the [additional filing data](https://iangow.github.io/far_templates/?chapter=glms#sec) needed for both templates.
+
+If you already use **PostgreSQL** or your course requires it, select PostgreSQL in the guide and open the file without `-pq`.
+These templates query WRDS tables directly through `RPostgres`. You can skip the downloads and `db2pq` setup.
+See the [book's connection instructions](https://iangow.github.io/far_book/intro.html#sec-install).
 
 ## Templates
 
-Each template below shares its name with the corresponding chapter in the [book](https://iangow.github.io/far_book/).
+Choose a chapter title for its instructions or use a filename to access the individual source.
+For chapters without WRDS tables, the same template works for everyone.
 
-For chapters of the book that use the WRDS PostgreSQL database, we have also included a template that uses a local parquet repository as described in [an appendix](https://iangow.github.io/far_book/parquet-wrds.html) of the book.
-To use these templates, you simply need to have downloaded the needed parquet files and set the `DATA_DIR` environment variable to the location of these files on your hard drive, as described in that appendix.
+### Part I · Foundations
 
-### Part I: Foundations
+| Chapter | Recommended template | PostgreSQL alternative |
+|---|---|---|
+| [2. Describing data](https://iangow.github.io/far_templates/?chapter=r-intro#chapter) | [r-intro.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/r-intro.qmd) | — |
+| [3. Regression fundamentals](https://iangow.github.io/far_templates/?chapter=reg-basics#chapter) | [reg-basics.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/reg-basics.qmd) | — |
+| [4. Causal inference](https://iangow.github.io/far_templates/?chapter=causal-inf#chapter) | [causal-inf.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/causal-inf.qmd) | — |
+| [5. Statistical inference](https://iangow.github.io/far_templates/?chapter=stat-inf#chapter) | [stat-inf.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/stat-inf.qmd) | — |
+| [6. Financial statements: A first look](https://iangow.github.io/far_templates/?chapter=fin-state#chapter) | [fin-state-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/fin-state-pq.qmd) | [fin-state.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/fin-state.qmd) |
+| [7. Linking databases](https://iangow.github.io/far_templates/?chapter=identifiers#chapter) | [identifiers-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/identifiers-pq.qmd) | [identifiers.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/identifiers.qmd) |
+| [8. Financial statements: A second look](https://iangow.github.io/far_templates/?chapter=fin-state-reprise#chapter) | [fin-state-reprise-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/fin-state-reprise-pq.qmd) | [fin-state-reprise.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/fin-state-reprise.qmd) |
+| [9. Importing data](https://iangow.github.io/far_templates/?chapter=web-data#chapter) | [web-data.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/web-data.qmd) | — |
 
-| Chapter | PostgreSQL template | Parquet template |
-|---------|---------------------|------------------|
-| Describing data | [r-intro.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/r-intro.qmd) | Use PostgreSQL template |
-| Regression fundamentals | [reg-basics.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/reg-basics.qmd) | Use PostgreSQL template |
-| Causal inference | [causal-inf.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/causal-inf.qmd) | Use PostgreSQL template |
-| Statistical inference  | [stat-inf.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/stat-inf.qmd) | Use PostgreSQL template |
-| Financial statements: A first look | [fin-state.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/fin-state.qmd) | [fin-state-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/fin-state-pq.qmd) |
-| Linking databases |  [identifiers.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/identifiers.qmd) | [identifiers-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/identifiers-pq.qmd) |
-| Financial statements: A second look | [fin-state-reprise.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/fin-state-reprise.qmd) | [fin-state-reprise-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/fin-state-reprise-pq.qmd) |
-| Importing data | [web-data.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/web-data.qmd) | Use PostgreSQL template |
+### Part II · Capital markets research
 
-### Part II: Capital markets research
+| Chapter | Recommended template | PostgreSQL alternative |
+|---|---|---|
+| [10. FFJR](https://iangow.github.io/far_templates/?chapter=ffjr#chapter) | [ffjr-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/ffjr-pq.qmd) | [ffjr.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/ffjr.qmd) |
+| [11. Ball and Brown (1968)](https://iangow.github.io/far_templates/?chapter=bb68#chapter) | [bb68-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/bb68-pq.qmd) | [bb68.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/bb68.qmd) |
+| [12. Beaver (1968)](https://iangow.github.io/far_templates/?chapter=beaver68#chapter) | [beaver68-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/beaver68-pq.qmd) | [beaver68.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/beaver68.qmd) |
+| [13. Event studies](https://iangow.github.io/far_templates/?chapter=event-studies#chapter) | [event-studies-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/event-studies-pq.qmd) | [event-studies.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/event-studies.qmd) |
+| [14. Post-earnings announcement drift](https://iangow.github.io/far_templates/?chapter=pead#chapter) | [pead-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/pead-pq.qmd) | [pead.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/pead.qmd) |
+| [15. Accruals](https://iangow.github.io/far_templates/?chapter=accruals#chapter) | [accruals-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/accruals-pq.qmd) | [accruals.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/accruals.qmd) |
+| [16. Earnings management](https://iangow.github.io/far_templates/?chapter=earnings-mgt#chapter) | [earnings-mgt-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/earnings-mgt-pq.qmd) | [earnings-mgt.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/earnings-mgt.qmd) |
 
-| Chapter | PostgreSQL template | Parquet template |
-|---------|---------------------|------------------|
-| FFJR | [ffjr.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/ffjr.qmd) | [ffjr-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/ffjr-pq.qmd) |
-| Ball and Brown (1968) | [bb68.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/bb68.qmd) | [bb68-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/bb68-pq.qmd) |
-| Beaver (1968) | [beaver68.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/beaver68.qmd) |  [beaver68-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/beaver68-pq.qmd) |
-| Event studies | [event-studies.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/event-studies.qmd) | [event-studies-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/event-studies-pq.qmd) |
-| Post-earnings announcement drift | [pead.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/pead.qmd) | [pead-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/pead-pq.qmd)  |
-| Accruals | [accruals.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/accruals.qmd) | [accruals-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/accruals-pq.qmd)  |
-| Earnings management | [earnings-mgt.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/earnings-mgt.qmd) | [earnings-mgt-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/earnings-mgt-pq.qmd) |
+### Part III · Causal inference
 
-### Part III: Causal inference
+| Chapter | Recommended template | PostgreSQL alternative |
+|---|---|---|
+| [17. Natural experiments](https://iangow.github.io/far_templates/?chapter=natural#chapter) | [natural.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/natural.qmd) | — |
+| [18. Causal mechanisms](https://iangow.github.io/far_templates/?chapter=mechanisms#chapter) | [mechanisms.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/mechanisms.qmd) | — |
+| [19. Natural experiments revisited](https://iangow.github.io/far_templates/?chapter=natural-revisited#chapter) | [natural-revisited-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/natural-revisited-pq.qmd) | [natural-revisited.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/natural-revisited.qmd) |
+| [20. Instrumental variables](https://iangow.github.io/far_templates/?chapter=iv#chapter) | [iv.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/iv.qmd) | — |
+| [21. Panel data](https://iangow.github.io/far_templates/?chapter=panel-data#chapter) | [panel-data-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/panel-data-pq.qmd) | [panel-data.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/panel-data.qmd) |
+| [22. Regression discontinuity designs](https://iangow.github.io/far_templates/?chapter=rdd#chapter) | [rdd-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/rdd-pq.qmd) | [rdd.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/rdd.qmd) |
 
-| Chapter | PostgreSQL template | Parquet template |
-|---------|---------------------|------------------|
-| Natural experiments | [natural.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/natural.qmd) | Use PostgreSQL template |
-| Causal mechanisms | [mechanisms.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/mechanisms.qmd) | Use PostgreSQL template |
-| Natural experiments revisited | [natural-revisited.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/natural-revisited.qmd) |  [natural-revisited-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/natural-revisited-pq.qmd) |
-| Instrumental variables | [iv.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/iv.qmd)  | Use PostgreSQL template |
-| Panel data | [panel-data.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/panel-data.qmd) |[panel-data-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/panel-data-pq.qmd) |
-| Regression discontinuity designs | [rdd.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/rdd.qmd) | [rdd-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/rdd-pq.qmd) |
+### Part IV · Additional topics
 
-### Part IV: Additional topics
-
-| Chapter | PostgreSQL template | Parquet template |
-|---------|---------------------|------------------|
-| Beyond OLS | [glms.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/glms.qmd) | [glms-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/glms-pq.qmd) |
-| Extreme values and sensitivity analysis | [extreme-vals.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/extreme-vals.qmd) | Use PostgreSQL template |
-| Matching | [psm.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/psm.qmd) | [psm-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/psm-pq.qmd) |
-| Prediction | [prediction.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/prediction.qmd) | [prediction-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/prediction-pq.qmd) |
+| Chapter | Recommended template | PostgreSQL alternative |
+|---|---|---|
+| [23. Beyond OLS](https://iangow.github.io/far_templates/?chapter=glms#chapter) | [glms-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/glms-pq.qmd) | [glms.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/glms.qmd) |
+| [24. Extreme values and sensitivity analysis](https://iangow.github.io/far_templates/?chapter=extreme-vals#chapter) | [extreme-vals.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/extreme-vals.qmd) | — |
+| [25. Matching](https://iangow.github.io/far_templates/?chapter=psm#chapter) | [psm-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/psm-pq.qmd) | [psm.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/psm.qmd) |
+| [26. Prediction](https://iangow.github.io/far_templates/?chapter=prediction#chapter) | [prediction-pq.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/prediction-pq.qmd) | [prediction.qmd](https://raw.githubusercontent.com/iangow/far_templates/main/prediction.qmd) |
 
 ### Other files
 
- - Bibliography file: [`book.bib`](https://raw.githubusercontent.com/iangow/far_templates/main/book.bib)
+The ZIP includes [book.bib](https://raw.githubusercontent.com/iangow/far_templates/main/book.bib), [the citation style](journal-of-financial-economics.csl) and [the TikZ template](tikz_template.tex).
+
+## Help
+
+For setup help you can give an AI assistant [these instructions](AGENTS.md) and the filename of your template.
+Follow your course's AI policy. Keep your answers, settings, passwords and data private.
+[Report an issue](https://github.com/iangow/far_templates/issues/new) or suggest an improvement.
+Instructors can [contact Ian Gow](mailto:iandgow@gmail.com) for suggested solutions.
+
+## Maintaining the guide
+
+The static site in `docs/` also works offline. Open `docs/index.html` to preview it.
+For example, `?chapter=pead` selects Chapter 14 and `?chapter=pead&source=postgresql` selects its PostgreSQL template.
+
+From the project folder, run `Rscript scripts/check_data_manifest.R` with `farr` and `RcppTOML` installed.
+The check reads the templates without executing them. Keep direct WRDS tables in `[chapters]` and extra tables read inside `farr` functions in `[helpers]` in [data_manifest.toml](data_manifest.toml).
+When packages or tables change, run `Rscript scripts/check_data_manifest.R --write-guide` to refresh the chapter picker and rerun the check.

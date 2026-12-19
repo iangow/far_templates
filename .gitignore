@@ -9,3 +9,6 @@
 *.pdf
 .swp
 .Renviron
+/data/
+/raw_data/
+!/docs/index.html

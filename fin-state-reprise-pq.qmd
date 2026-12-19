@@ -1,6 +1,6 @@
 ---
 title: "Exercise template for 'Financial statements: A second look'"
-author: Ian Gow
+author: Your name
 format: html
 bibliography: book.bib
 ---
@@ -14,15 +14,6 @@ library(dplyr, warn.conflicts = FALSE)
 library(DBI)
 library(ggplot2)
 library(farr)
-```
-
-```{r}
-#| include: false
-#| eval: false
-#
-# If necessary, change the line below to reflect the location of the Parquet files
-# on your computer and change eval above to true.
-Sys.setenv(DATA_DIR = "~/Dropbox/pq_data")
 ```
 
 ```{r}
