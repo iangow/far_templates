@@ -73,15 +73,15 @@
           <option value="reg-basics" data-packages="dplyr fixest ggplot2 kableExtra modelsummary tidyr">3. Regression fundamentals</option>
           <option value="causal-inf" data-packages="dplyr ggplot2 modelsummary">4. Causal inference</option>
           <option value="stat-inf" data-packages="dplyr fixest ggplot2 kableExtra modelsummary plm purrr sandwich tidyr">5. Statistical inference</option>
-          <option value="fin-state" data-packages="DBI dplyr duckdb ggplot2" data-pg-packages="DBI RPostgres dplyr ggplot2" data-tables="comp.company comp.funda">6. Financial statements: A first look</option>
-          <option value="identifiers" data-packages="DBI dbplyr dplyr duckdb ggplot2 kableExtra lubridate" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 kableExtra lubridate" data-tables="comp.company comp.funda crsp.ccmxpf_lnkhist crsp.dsf crsp.dsi crsp.msf crsp.msi crsp.stocknames">7. Linking databases</option>
+          <option value="fin-state" data-packages="DBI dplyr duckdb ggplot2" data-pg-packages="DBI RPostgres dplyr ggplot2" data-tables="comp.company comp.funda comp.fundq" data-book-only="comp.fundq">6. Financial statements: A first look</option>
+          <option value="identifiers" data-packages="DBI dbplyr dplyr duckdb ggplot2 kableExtra lubridate" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 kableExtra lubridate" data-tables="comp.company comp.funda comp.fundq crsp.ccmxpf_lnkhist crsp.dsf crsp.dsi crsp.msf crsp.msi crsp.stocknames" data-book-only="comp.fundq">7. Linking databases</option>
           <option value="fin-state-reprise" data-packages="DBI dbplyr dplyr duckdb ggplot2" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2" data-tables="comp.company comp.funda">8. Financial statements: A second look</option>
           <option value="web-data" data-packages="dplyr lubridate pdftools readr readxl stringr tidyr">9. Importing data</option>
         </optgroup>
         <optgroup label="Capital Markets Research">
           <option value="ffjr" data-packages="DBI dbplyr dplyr duckdb ggplot2 lubridate purrr stringr tidyr" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 lubridate purrr stringr tidyr" data-tables="crsp.dsedist crsp.msf crsp.msi crsp.stocknames">10. FFJR</option>
           <option value="bb68" data-packages="DBI dbplyr duckdb tidyverse" data-pg-packages="DBI RPostgres dbplyr tidyverse" data-tables="comp.funda comp.fundq crsp.ccmxpf_lnkhist crsp.msf crsp.msi crsp.stocknames">11. Ball and Brown (1968)</option>
-          <option value="beaver68" data-packages="DBI dbplyr dplyr duckdb ggplot2 lubridate tidyr" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 lubridate tidyr" data-tables="comp.fundq crsp.ccmxpf_lnkhist crsp.dsf crsp.dsi crsp.stocknames">12. Beaver (1968)</option>
+          <option value="beaver68" data-packages="DBI dbplyr dplyr duckdb ggplot2 lubridate tidyr" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 lubridate tidyr" data-tables="comp.funda comp.fundq crsp.ccmxpf_lnkhist crsp.dsf crsp.dsi crsp.msf crsp.msi crsp.stocknames" data-book-only="comp.funda crsp.msf crsp.msi">12. Beaver (1968)</option>
           <option value="event-studies" data-packages="DBI dbplyr dplyr duckdb ggplot2 modelsummary" data-pg-packages="DBI RPostgres dbplyr dplyr ggplot2 modelsummary" data-tables="comp.idx_daily crsp.dsedelist crsp.dsf crsp.dsi crsp.erdport1 crsp.stocknames">13. Event studies</option>
           <option value="pead" data-packages="DBI dbplyr digest dplyr duckdb furrr ggplot2 lubridate modelsummary purrr stringr tidyr" data-pg-packages="DBI RPostgres dbplyr digest dplyr furrr ggplot2 lubridate modelsummary purrr stringr tidyr" data-tables="comp.company comp.funda comp.fundq crsp.ccmxpf_lnkhist crsp.dsedelist crsp.dsf crsp.dsi crsp.erdport1">14. Post-earnings announcement drift</option>
           <option value="accruals" data-packages="DBI car dbplyr digest dplyr duckdb furrr ggplot2 lubridate modelsummary purrr stringr tidyr" data-pg-packages="DBI RPostgres car dbplyr digest dplyr furrr ggplot2 lubridate modelsummary purrr stringr tidyr" data-tables="comp.company comp.funda crsp.ccmxpf_lnkhist crsp.msf">15. Accruals</option>
@@ -90,15 +90,15 @@
         <optgroup label="Causal Inference">
           <option value="natural" data-packages="dplyr ggplot2">17. Natural experiments</option>
           <option value="mechanisms" data-packages="">18. Causal mechanisms</option>
-          <option value="natural-revisited" data-packages="DBI broom duckdb fixest furrr modelsummary tidyverse" data-pg-packages="DBI RPostgres broom fixest furrr modelsummary tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dseexchdates crsp.mse crsp.msf crsp.stocknames">19. Natural experiments revisited</option>
+          <option value="natural-revisited" data-packages="DBI broom duckdb fixest furrr modelsummary tidyverse" data-pg-packages="DBI RPostgres broom fixest furrr modelsummary tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dseexchdates crsp.dsf crsp.mse crsp.msf crsp.stocknames" data-book-only="crsp.dsf">19. Natural experiments revisited</option>
           <option value="iv" data-packages="dplyr fixest modelsummary">20. Instrumental variables</option>
           <option value="panel-data" data-packages="DBI duckdb fixest modelsummary tidyverse" data-pg-packages="DBI RPostgres fixest modelsummary tidyverse" data-tables="comp.funda compseg.names_seg compseg.seg_customer">21. Panel data</option>
           <option value="rdd" data-packages="DBI dbplyr digest duckdb fixest modelsummary rdrobust tidyverse" data-pg-packages="DBI RPostgres dbplyr digest fixest modelsummary rdrobust tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dsf ff.factors_daily">22. Regression discontinuity designs</option>
         </optgroup>
         <optgroup label="Additional Topics">
           <option value="glms" data-packages="DBI arrow dbplyr digest duckdb fixest googledrive httr2 lmtest modelsummary rvest sandwich tidyverse" data-pg-packages="DBI RPostgres arrow dbplyr digest duckdb fixest googledrive httr2 lmtest modelsummary rvest sandwich tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dsf crsp.dsi">23. Beyond OLS</option>
-          <option value="extreme-vals" data-packages="DBI dbplyr fixest furrr lmtest modelsummary robustbase sandwich tidyverse">24. Extreme values and sensitivity analysis</option>
-          <option value="psm" data-packages="DBI MatchIt dbplyr digest duckdb fixest modelsummary optmatch tidyverse" data-pg-packages="DBI MatchIt RPostgres dbplyr digest fixest modelsummary optmatch tidyverse" data-tables="comp.funda">25. Matching</option>
+          <option value="extreme-vals" data-packages="DBI dbplyr fixest furrr lmtest modelsummary robustbase sandwich tidyverse" data-pg-packages="DBI dbplyr fixest furrr lmtest modelsummary robustbase sandwich tidyverse" data-tables="comp.funda" data-book-only="comp.funda" data-shared="true">24. Extreme values and sensitivity analysis</option>
+          <option value="psm" data-packages="DBI MatchIt dbplyr digest duckdb fixest modelsummary optmatch tidyverse" data-pg-packages="DBI MatchIt RPostgres dbplyr digest fixest modelsummary optmatch tidyverse" data-tables="comp.company comp.funda comp.r_auditors" data-book-only="comp.company comp.r_auditors">25. Matching</option>
           <option value="prediction" data-packages="DBI digest duckdb furrr future glmnet rpart rpart.plot tidyverse" data-pg-packages="DBI RPostgres digest furrr future glmnet rpart rpart.plot tidyverse" data-tables="comp.funda">26. Prediction</option>
         </optgroup>
       </select>
@@ -136,7 +136,7 @@
 
     <aside id="all-data" aria-labelledby="all-title">
       <h2 id="all-title">All WRDS tables</h2>
-      <p>Using DuckDB for several chapters? After the <a href="#download">one-time setup</a>, you can check all 18 tables at once in the R console.</p>
+      <p>The list covers the worked examples and the exercises. After the <a href="#download">one-time setup</a>, you can check all 19 tables at once in the R console.</p>
       <pre>farr::check_data()</pre>
       <details>
         <summary>Download all missing tables</summary>
@@ -208,7 +208,7 @@ WRDS_ID=your_wrds_username</pre>
       <details id="postgresql">
         <summary>My course uses PostgreSQL</summary>
         <p>If you already connect to WRDS or your instructor has set up a server, choose <strong>PostgreSQL</strong> in the <a href="#chapter">chapter picker</a>.
-        Open the file without <code>-pq</code>. It queries the database directly, so you can skip the WRDS downloads.</p>
+        Open the file without <code>-pq</code>. You can query the database directly and skip the WRDS downloads.</p>
         <p>Use your existing connection settings or follow the <a href="https://iangow.github.io/far_book/intro.html#sec-install">book's PostgreSQL instructions</a>.
         The templates use <code>RPostgres</code> and the usual <code>PGHOST</code>, <code>PGPORT</code>, <code>PGDATABASE</code> and <code>PGUSER</code> settings.
         <code>WRDS_ID</code> alone won't set up this connection. Use a PostgreSQL password file and keep credentials out of your answers.</p>
@@ -261,7 +261,7 @@ WRDS_ID=your_wrds_username</pre>
         </li>
         <li id="pg-step" hidden>
           <h3>Connect to PostgreSQL</h3>
-          <p>Check your <a href="#postgresql">connection settings</a> before running the template. Keep your connection available while you render.</p>
+          <p>Check your <a href="#postgresql">connection settings</a> before running code that queries WRDS. Keep your connection available while that code runs.</p>
         </li>
         <li id="run-step"><h3>Run the code as you read</h3>
           <p>Start at the top. Use the green arrow in each R chunk to run it. Look at the results in the console or below the chunk.

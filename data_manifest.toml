@@ -1,7 +1,7 @@
-# WRDS tables for the R chapter templates
+# WRDS tables for the R book chapters and their exercise templates
 #
 # In the R console, use farr::check_data("pead") to check the files for
-# pead-pq.qmd, or farr::check_data() to check the whole collection.
+# the PEAD chapter and pead-pq.qmd, or farr::check_data() to check the whole collection.
 # Use farr::fetch_data("pead", dry_run = TRUE) to preview missing files.
 #
 # Each [[wrds]] group gives the download order. Only the link table
@@ -29,6 +29,7 @@ tables = [
     "comp.funda",
     "comp.fundq",
     "comp.idx_daily",
+    "comp.r_auditors",
     "compseg.seg_customer",
     "compseg.names_seg",
 ]
@@ -39,21 +40,21 @@ event-studies = ["crsp.dsedelist", "crsp.erdport1"]
 pead = ["crsp.dsedelist", "crsp.dsf", "crsp.dsi", "crsp.erdport1"]
 glms = ["crsp.dsi"]
 
-# WRDS tables named in load_parquet() calls, in chapter order.
+# Direct load_parquet() calls in each book chapter and its template.
 [chapters]
 r-intro = []
 reg-basics = []
 causal-inf = []
 stat-inf = []
-fin-state = ["comp.company", "comp.funda"]
-identifiers = ["comp.company", "comp.funda", "crsp.ccmxpf_lnkhist", "crsp.dsf", "crsp.dsi", "crsp.msf", "crsp.msi", "crsp.stocknames"]
+fin-state = ["comp.company", "comp.funda", "comp.fundq"]
+identifiers = ["comp.company", "comp.funda", "comp.fundq", "crsp.ccmxpf_lnkhist", "crsp.dsf", "crsp.dsi", "crsp.msf", "crsp.msi", "crsp.stocknames"]
 fin-state-reprise = ["comp.company", "comp.funda"]
 # Uses the web.
 web-data = []
 ffjr = ["crsp.dsedist", "crsp.msf", "crsp.msi", "crsp.stocknames"]
 # Also downloads Ken French's size portfolio returns.
 bb68 = ["comp.funda", "comp.fundq", "crsp.ccmxpf_lnkhist", "crsp.msf", "crsp.msi", "crsp.stocknames"]
-beaver68 = ["comp.fundq", "crsp.ccmxpf_lnkhist", "crsp.dsf", "crsp.dsi", "crsp.stocknames"]
+beaver68 = ["comp.funda", "comp.fundq", "crsp.ccmxpf_lnkhist", "crsp.dsf", "crsp.dsi", "crsp.msf", "crsp.msi", "crsp.stocknames"]
 event-studies = ["comp.idx_daily", "crsp.dsf", "crsp.dsi", "crsp.stocknames"]
 pead = ["comp.company", "comp.funda", "comp.fundq", "crsp.ccmxpf_lnkhist"]
 # Also downloads Ken French's size portfolio returns.
@@ -62,13 +63,13 @@ earnings-mgt = ["comp.company", "comp.funda"]
 natural = []
 mechanisms = []
 # Downloads industry definitions from Ken French on first use.
-natural-revisited = ["comp.funda", "crsp.ccmxpf_lnkhist", "crsp.dseexchdates", "crsp.mse", "crsp.msf", "crsp.stocknames"]
+natural-revisited = ["comp.funda", "crsp.ccmxpf_lnkhist", "crsp.dseexchdates", "crsp.dsf", "crsp.mse", "crsp.msf", "crsp.stocknames"]
 iv = []
 panel-data = ["comp.funda", "compseg.names_seg", "compseg.seg_customer"]
 rdd = ["comp.funda", "crsp.ccmxpf_lnkhist", "crsp.dsf", "ff.factors_daily"]
 # Routine use requires comp.funda, prepared local files and SEC indexes.
 # Rebuilding also needs the 10X Summaries CSV and CRSP. The WRDS tables alone are insufficient.
 glms = ["comp.funda", "crsp.ccmxpf_lnkhist", "crsp.dsf"]
-extreme-vals = []
-psm = ["comp.funda"]
+extreme-vals = ["comp.funda"]
+psm = ["comp.company", "comp.funda", "comp.r_auditors"]
 prediction = ["comp.funda"]

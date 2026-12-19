@@ -19,7 +19,7 @@ For a course, follow the instructor's directions and AI policy.
 
 ## DuckDB and WRDS
 
-- Use the chapter stem, such as `pead` for Chapter 14, or the full filename. Check both `[chapters]` and `[helpers]` in `data_manifest.toml`. If the lists are empty, skip WRDS. Some chapters read public files from the web.
+- Use the chapter stem, such as `pead` for Chapter 14, or the full filename. Check both `[chapters]` and `[helpers]` in `data_manifest.toml`. The lists cover both book examples and exercises. If the lists are empty, skip WRDS. Chapter 24 uses `comp.funda` only in the book. Use `extreme-vals.qmd` for either setup. Some chapters read public files from the web.
 - Keep the reader's existing `DATA_DIR` if possible. Check `db2pq::pq_data_dir_info()`, then use `db2pq::pq_data_dir()` in the interactive R console if unset. Choose the folder containing `comp` and `crsp`. Save to the project only if the reader wants that.
 - For a first download, suggest `DATA_DIR=./data` and `WRDS_ID=your_wrds_username` in the project's `.Renviron`. The reader supplies their own username and restarts R. Leave passwords out of the file and template.
 - For one chapter, run `farr::check_data("pead")` with the appropriate chapter. This is offline. If files are missing, check the folder before previewing with `farr::fetch_data("pead", dry_run = TRUE)`. Leave unreadable files intact. A readable footer doesn't prove a file is complete or current.
@@ -40,4 +40,4 @@ Only the reader should submit their work. Remind them to send just the files req
 
 ## Maintaining the guide
 
-Run `Rscript scripts/check_data_manifest.R` from the project root. Update the manifest if table use changes. Run with `--write-guide` to refresh the package and table lists in `docs/index.html`. Check the offline picker and both data sources after a change.
+Run `Rscript scripts/check_data_manifest.R` from the project root. Keep the book alongside this folder in `../far_book` or set `FAR_BOOK` to check the worked examples too. Update the manifest if table use changes. Run with `--write-guide` to refresh the package and table lists in `docs/index.html`. Check the offline picker and both data sources after a change.

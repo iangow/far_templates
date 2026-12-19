@@ -22,7 +22,7 @@ if (anyDuplicated(downloads) || !setequal(downloads, unlist(c(chapters, helpers)
     stop("Check the [[wrds]] download groups.")
 }
 
-# WRDS tables read inside farr functions used by these templates.
+# WRDS tables read inside farr functions used by the book or templates.
 returns <- c("crsp.dsi", "crsp.dsf", "crsp.dsedelist", "crsp.erdport1")
 indirect <- list(get_event_rets = returns, get_event_cum_rets = returns,
                  get_event_dates = "crsp.dsi", get_trading_dates = "crsp.dsi")
@@ -66,26 +66,45 @@ inspect <- function(path) {
          packages = paste(sort(as.character(pkgs), method = "radix"), collapse = " "))
 }
 
-updated <- html
+# In a checkout alongside the book, check the full list against both sources.
+# A standalone download can still check the templates and the offline picker.
+book <- Sys.getenv("FAR_BOOK", "../far_book")
+check_book <- file.exists(file.path(book, "_quarto.yml"))
+if (!check_book && nzchar(Sys.getenv("FAR_BOOK"))) stop("Check the FAR_BOOK path.")
+if (!check_book) message("Skipping book sources. Set FAR_BOOK to check them too.")
+updated <- sub("check all [0-9]+ tables", paste("check all", length(downloads), "tables"), html)
 for (i in seq_along(ids)) {
     id <- ids[i]
     tables <- sort(unique(c(character(), chapters[[id]], helpers[[id]])), method = "radix")
     base <- inspect(paste0(id, ".qmd"))
     pq <- paste0(id, "-pq.qmd")
-    if (file.exists(pq) != (length(tables) > 0)) stop("Check variants for ", id)
-    local <- if (file.exists(pq)) inspect(pq) else base
-    if (!setequal(local$tables, chapters[[id]]) ||
-        !setequal(local$helpers, helpers[[id]])) {
-        stop("Check [chapters] and [helpers] for ", id, " in data_manifest.toml.")
+    variant <- file.exists(pq)
+    local <- if (variant) inspect(pq) else base
+    direct <- local$tables
+    indirect_reads <- local$helpers
+    book_only <- setdiff(tables, c(direct, indirect_reads))
+    if (check_book) {
+        chapter <- inspect(file.path(book, paste0(id, ".qmd")))
+        direct <- union(direct, chapter$tables)
+        indirect_reads <- setdiff(union(indirect_reads, chapter$helpers), direct)
+        if (!setequal(direct, chapters[[id]]) || !setequal(indirect_reads, helpers[[id]])) {
+            stop("Check [chapters] and [helpers] for ", id, " in data_manifest.toml.")
+        }
+    } else if (!all(direct %in% chapters[[id]]) || !all(indirect_reads %in% tables)) {
+        stop("Missing template tables for ", id, " in data_manifest.toml.")
     }
-    if (length(tables) && (!grepl("RPostgres", base$packages) ||
-                           grepl("RPostgres", local$packages))) {
+    if (variant != (length(c(local$tables, local$helpers)) > 0) ||
+        (variant && (!grepl("RPostgres", base$packages) || grepl("RPostgres", local$packages)))) {
         stop("Check the database connections for ", id, ".")
     }
     attrs <- sprintf('value="%s" data-packages="%s"', id, local$packages)
     if (length(tables)) {
         attrs <- paste0(attrs, ' data-pg-packages="', base$packages,
                         '" data-tables="', paste(tables, collapse = " "), '"')
+        if (length(book_only)) {
+            attrs <- paste0(attrs, ' data-book-only="', paste(book_only, collapse = " "), '"')
+        }
+        if (!variant) attrs <- paste0(attrs, ' data-shared="true"')
     }
     updated[rows[i]] <- sub('value="[^>]*', attrs, html[rows[i]])
 }

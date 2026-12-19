@@ -22,13 +22,15 @@ You can also open `docs/index.html` in your browser after extracting the ZIP.
 4. Open `r-intro.qmd`, replace `Your name here` with your name, save and click **Render**.
    Check for your name and the exercise about `cor_alt()` in `r-intro.html`.
 
-Chapters 2–5, 9, 17, 18, 20 and 24 use no WRDS tables.
+Chapters 2–5, 9, 17, 18 and 20 use no WRDS tables.
+Chapter 24 uses `comp.funda` for a worked example. Its exercises use the same template with either setup and need no WRDS data.
 Chapter 9 reads files from the web.
 Most templates produce HTML. Chapter 25 produces a PDF.
 
 ## Working with WRDS data
 
 We recommend **DuckDB**. The `-pq.qmd` templates read local Parquet files.
+Chapter checks and downloads cover both the book examples and the exercises.
 Once you have downloaded a table, you can reuse it across chapters without connecting to WRDS.
 For background, see the [book's Parquet appendix](https://iangow.github.io/far_book/parquet-wrds.html).
 
@@ -141,5 +143,6 @@ The static site in `docs/` also works offline. Open `docs/index.html` to preview
 For example, `?chapter=pead` selects Chapter 14 and `?chapter=pead&source=postgresql` selects its PostgreSQL template.
 
 From the project folder, run `Rscript scripts/check_data_manifest.R` with `farr` and `RcppTOML` installed.
-The check reads the templates without executing them. Keep direct WRDS tables in `[chapters]` and extra tables read inside `farr` functions in `[helpers]` in [data_manifest.toml](data_manifest.toml).
+The check reads the templates without executing them. With the book in `../far_book` (or the folder specified by `FAR_BOOK`), it also checks the combined table lists against the chapter sources.
+Keep direct WRDS tables from both sources in `[chapters]` and extra tables read inside `farr` functions in `[helpers]` in [data_manifest.toml](data_manifest.toml).
 When packages or tables change, run `Rscript scripts/check_data_manifest.R --write-guide` to refresh the chapter picker and rerun the check.

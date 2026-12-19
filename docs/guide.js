@@ -40,10 +40,12 @@ function showChapter() {
   picker.title = option.text;
   const chapter = "Chapter " + number;
   const tables = option.dataset.tables?.split(" ") ?? [];
+  const bookOnly = option.dataset.bookOnly?.split(" ") ?? [];
+  const shared = option.dataset.shared === "true";
   const wrds = tables.length > 0;
   const pg = wrds && postgres.checked;
   const local = wrds && !pg;
-  const stem = id + (local ? "-pq" : "");
+  const stem = id + (local && !shared ? "-pq" : "");
   const file = stem + ".qmd";
   const pdf = id === "psm";
   const output = stem + (pdf ? ".pdf" : ".html");
@@ -66,6 +68,7 @@ function showChapter() {
 
   const packages = ["iangow/farr", "knitr", "rmarkdown"];
   if (local) packages.push("iangow/db2pqr", "RcppTOML");
+  if (shared) packages.push(pg ? "RPostgres" : "duckdb");
   const extra = pg ? option.dataset.pgPackages : option.dataset.packages;
   if (extra) packages.push(...extra.split(" "));
   const lines = [];
@@ -77,6 +80,10 @@ function showChapter() {
   byId("data-note").textContent = !wrds ? "No WRDS data needed." :
     pg ? "Query WRDS directly using your PostgreSQL connection." :
     "DuckDB reads local Parquet files. Download a table once and reuse it across chapters.";
+  if (shared) {
+    byId("data-note").textContent = "The worked example uses " + tables.join(", ") +
+      ". You can do the exercises without WRDS. Both choices use the same template.";
+  }
   byId("data-link").hidden = byId("data-step").hidden = !local;
   byId("pg-link").hidden = byId("pg-step").hidden = !pg;
   byId("all-data").hidden = byId("all-link").hidden = pg;
@@ -89,6 +96,7 @@ function showChapter() {
     const code = document.createElement("code");
     code.textContent = name;
     item.append(code);
+    if (bookOnly.includes(name)) item.append(" (book only)");
     return item;
   }));
   const arg = '"' + id + '"';
