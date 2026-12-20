@@ -72,5 +72,5 @@ What elements do you find particularly persuasive (or problematic)?
 
 2. What is the causal mechanism through which @Christensen:2017uw argue (or conjecture) this effect occurs?
 
-3. @Glaeser:2017vk suggest that use of securities laws to enforce safety regulations is another mechanism through which the causal effect occurs?
+3. @Glaeser:2017vk suggest that use of securities laws to enforce safety regulations is another mechanism through which the causal effect occurs.
 Does this undermine the validity of the estimate of the causal effect?

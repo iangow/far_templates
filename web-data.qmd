@@ -161,7 +161,7 @@ ma_sdc <- read_fwf(ma_sdc_file, col_positions = ma_sdc_cols,
 
 6. Open the file found at `url` in your browser (`browseURL(url)` will help here) and locate the row containing the word `Coffey`.
     What do you see there as relates to the variable `status`?
-    How does this compare with what you see in `status` if you filter using `tgt_name == "Coffey International Ltd")`?
+    How does this compare with what you see in `status` if you filter using `tgt_name == "Coffey International Ltd"`?
     What do you think has happened here?
     How can setting a value for `n` in `fwf_empty()` help here?
     (*Hint*: Using `which(ma_sdc$status == "Unconditi")` might help here.)
