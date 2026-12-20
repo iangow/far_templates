@@ -98,29 +98,34 @@ funda_na_fixed |>
 
 ```{r}
 #| include: false
-tol <- 0.1
+artic_tol <- 0.1
 
 funda_cf_balance <-
   funda_mod |>
-  select(gvkey, datadate, oancf, ivncf, fincf, exre, chech, che, ch, ivst) |>
+  select(gvkey, datadate, fyear, fyr, oancf, ivncf, fincf,
+         exre, chech, che, ch, ivst) |>
   mutate(across(oancf:exre, \(x) coalesce(x, 0)),
          chech_calc = oancf + ivncf + fincf + exre,
-         chech_balance = abs(chech_calc - chech) < tol) |>
-  filter(chech_calc != 0, chech_balance) |>
+         chech_balance = abs(chech_calc - chech) < artic_tol) |>
   group_by(gvkey) |>
   dbplyr::window_order(datadate) |>
   mutate(lag_datadate = lag(datadate),
+         lag_fyear = lag(fyear),
+         lag_fyr = lag(fyr),
          d_che = che - lag(che),
          d_ch = ch - lag(ch)) |>
   ungroup() |>
+  filter(chech_calc != 0, chech_balance,
+         fyear == lag_fyear + 1, fyr == lag_fyr) |>
   filter(!is.na(d_che) | !is.na(d_ch)) |>
   mutate(artic_desc =
-           case_when(abs(d_ch - d_che) < tol & abs(chech - d_che) < tol
+           case_when(abs(d_ch - d_che) < artic_tol &
+                       abs(chech - d_che) < artic_tol
                         ~ "Articulates (CHE == CH)",
-                     abs(chech - d_che) < tol   ~ "Articulates using CHE",
-                     abs(chech - d_ch) < tol    ~ "Articulates using CH",
-                     abs(chech - d_che) >= tol  ~ "Does not articulate",
-                     abs(chech - d_ch) >= tol   ~ "Does not articulate",
+                     abs(chech - d_che) < artic_tol   ~ "Articulates using CHE",
+                     abs(chech - d_ch) < artic_tol    ~ "Articulates using CH",
+                     abs(chech - d_che) >= artic_tol  ~ "Does not articulate",
+                     abs(chech - d_ch) >= artic_tol   ~ "Does not articulate",
                      .default = "Other"))
 
 funda_cf_balance |>
@@ -132,7 +137,7 @@ funda_cf_balance |>
 
 1. In checking cash flow statement articulation, we used the `across()` function (the documentation `? dplyr::across` provides more detail).
 Rewrite the code to create `funda_na_fixed` above to use a similar approach.
-Check that you get the same results with respect to `count(balance)` as you get using the original code.
+Using the original balance sheet tolerance (`tol`), check that `count(balance)` gives the same number of observations for each value of `balance`, including `NA`.
 
 2. Consider the case of American Airlines (GVKEY: `001045`) for the year ended 31 December 2020.
 Look up the relevant American Airlines 10-K on `sec.gov`.
