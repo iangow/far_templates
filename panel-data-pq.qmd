@@ -289,8 +289,8 @@ plot_coefs(fms_year[[1]])
 ```
 
 10. Describe the data set created from the following code.
-What proportion of the firms in the data set have `same_state` equal to `TRUE`?
-For the purposes of empirical analysis, do the firms with `same_state` equal to `FALSE` enhance, or detract from, our ability to draw causal inferences about the effect of adoption of IDD?
+What proportion of the observed pre-to-post transitions have `same_state` equal to `TRUE`?
+For the purposes of empirical analysis, do transitions with `same_state` equal to `FALSE` enhance, or detract from, our ability to draw causal inferences about the effect of adoption of IDD?
 
 ```{r}
 switch_years <-
