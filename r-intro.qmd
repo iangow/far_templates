@@ -62,7 +62,7 @@ latest_mkt_cap <-
 # Exercises
 
 1. Create a function `cor_alt(x, y)` that uses `cov_alt()` and `var_alt()` to calculate the correlation between `x` and `y`.
-Check that it gives the same value as the built-in function `cor()` for the correlation between `ret_nab` and `ret_cba` from `rets_nab_cba_wide`.
+Check that it gives the same value as the built-in function `cor()` for the correlation between `NAB` and `CBA` in `rets_nab_cba_wide`.
 
 ```{r}
 cor_alt <- function(x, y) {
@@ -79,11 +79,12 @@ What is the first reason?
 What is the second reason?
 How might we use `lubridate::ceiling_date(x, unit = "month")` to address the second reason?
 Does this second issue have implications for other plots?
+Save your results under new names so that `rets_nab_cba_wide` is unchanged for Q4.
 
 3. Adapt the code used above to calculate the *correlation* matrix for the returns of Australian banks to instead calculate the *covariance* matrix.
 What is the calculated value of the variance of the returns for NAB?
 
-4. From the output above, what is the value for the variance of NAB's returns given by the `cov()` function applied to `rets_nab_cba_wide`?
+4. Using the original `rets_nab_cba_wide` from Q1, what value does `cov()` give for the variance of NAB's returns?
 Why does this value differ from that you calculated in the previous question?
 
 5. What do the two-table verbs `semi_join()` and `anti_join()` do?
