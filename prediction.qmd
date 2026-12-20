@@ -222,12 +222,6 @@ If not, what challenges prevent you from doing so?
 
 6. Calculate AUC for the data stored in `within_sample2` above (this is for the tree stored in `fm2` and shown in @fig-tree).
 
-```{r}
-#| include: false
-#| eval: false
-auc(within_sample2$score, within_sample2$misstate)
-```
-
 ## Penalized models {#sec-predict-penalized}
 
 ```{r}

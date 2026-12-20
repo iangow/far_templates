@@ -122,7 +122,7 @@ camp_scores_demean |>
   kbl(booktabs = TRUE, digits = 4)
 ```
 
-7.  The `feols()` function from the `fixest` package offers a succinct syntax for adding fixed effects and uses computationally efficient algorithms (much like our demeaning approach above) in estimating these. \indexc{feols()}
+7.  The `feols()` function from the `fixest` package offers a succinct syntax for adding fixed effects and uses computationally efficient algorithms (much like our demeaning approach above) in estimating these.
 What is the same in the results below and the two specifications we estimated above? 
 What is different?
 Why might these differences exist?

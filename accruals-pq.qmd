@@ -551,18 +551,19 @@ In light of the apparent econometric equivalence between that structural model a
 
 4. A critique of @Sloan:1996wd made by @Kraft:2007wg is that the coefficients may be biased due to omitted variables.
 This critique implies a causal interpretation of the coefficients in @Sloan:1996wd.
-How might the critique of @Kraft:2007wg be represented on the causal diagrams above? \index{Causal diagrams}
+How might the critique of @Kraft:2007wg be represented on the causal diagrams above?
 How persuasive do you find the critique of @Kraft:2007wg to be?
 
 5. Apart from the different data sources used, another difference between the simulation analysis earlier in this chapter and the regression analysis in Table 3 of @Sloan:1996wd is the regression model used.
-Modify the code below to incorporate the appropriate formulas for cash flows from operating activities (`cfo`) and accruals (`acc`).
+Replace the two `...` placeholders below with the formulas for cash flows from operating activities (`cfo`) and accruals (`acc`).
+Remove `#| eval: false` so that the code runs when you render the document.
 Then replicate the pooled analysis of Panel A of Table 3 of @Sloan:1996wd using the resulting `sim_reg_data` data frame.
 What do you observe?
 
 ```{r}
 #| eval: false
 sim_reg_data <- res_df |>
-  mutate(cfo = [PUT CALC HERE], acc = [PUT CALC HERE]) |>
+  mutate(cfo = ..., acc = ...) |>
   group_by(id) |>
   arrange(id, year) |>
   mutate(lag_cfo = lag(cfo), lag_acc = lag(acc)) |>
@@ -571,21 +572,13 @@ sim_reg_data <- res_df |>
 
 6. Which hypothesis does Figure 1 of @Sloan:1996wd relate to?
 What aspects of the plot make it easier or more difficult to interpret the results?
-The following code replicates a version of Figure 1 from @Sloan:1996wd using our simulated data.
-On the basis of Figures [-@fig-ni-persist]--[-@fig-acc-persist] and the arguments given in @Sloan:1996wd, is H1 true in our simulated data?
+The code below uses `sim_reg_data` from Question 5 to plot the persistence of net income by decile of [net income](https://iangow.github.io/far_book/accruals.html#fig-ni-persist), [cash flows](https://iangow.github.io/far_book/accruals.html#fig-cfo-persist) and [accruals](https://iangow.github.io/far_book/accruals.html#fig-acc-persist).
+If you have not completed Question 5, use the linked figures in the book.
+On the basis of these figures and the arguments given in @Sloan:1996wd, is H1 true in our simulated data?
 Given the other analysis above, is H1 true in our simulated data?
 
 ```{r}
-#| include: false
-sim_reg_data <- res_df |>
-  mutate(cfo = collect - cogs, acc = ni - cfo) |>
-  group_by(id) |>
-  arrange(id, year) |>
-  mutate(lag_cfo = lag(cfo), lag_acc = lag(acc)) |>
-  ungroup()
-```
-
-```{r}
+#| eval: !expr exists("sim_reg_data")
 year_of_event <- 10
 
 decile_data <-
@@ -603,6 +596,7 @@ reg_data_deciles <-
 
 ```{r}
 #| label: fig-ni-persist
+#| eval: !expr exists("sim_reg_data")
 #| fig-cap: Persistence of net income by decile of income
 #| echo: true
 #| fig-pos: H
@@ -618,6 +612,7 @@ reg_data_deciles |>
 
 ```{r}
 #| label: fig-cfo-persist
+#| eval: !expr exists("sim_reg_data")
 #| fig-cap: Persistence of net income by decile of cash flows
 #| echo: true
 #| fig-pos: H
@@ -633,6 +628,7 @@ reg_data_deciles |>
 
 ```{r}
 #| label: fig-acc-persist
+#| eval: !expr exists("sim_reg_data")
 #| fig-cap: Persistence of net income by decile of accruals
 #| echo: true
 #| fig-pos: H
