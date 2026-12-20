@@ -106,6 +106,17 @@ sim_matches <-
 ```
 
 ```{r}
+#| label: tbl-sample-matches
+#| tbl-cap: Sample matched pairs
+#| echo: false
+#| render: !expr function(x, ...) knitr::knit_print(knitr::kable(x, digits = 3, format.args = list(big.mark = ',')))
+sim_matches |>
+  filter(subclass %in% c(220, 481, 333)) |>
+  select(id, big4, mkt_cap, pscore, subclass) |>
+  arrange(subclass, big4)
+```
+
+```{r}
 #| include: false
 run_sims <- function(effect = 0, n_firms = 5000, seed = 2021, caliper = 0.03) {
   df <- get_data(effect, n_firms = n_firms, seed = seed) 
