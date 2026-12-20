@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Accruals'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 ```{r}
@@ -200,7 +204,6 @@ results <- list_rbind(map(res_list, get_coefs), names_to = "id")
 #| label: fig-sales
 #| fig-cap: Sales over time for a simulated firm
 #| echo: false
-#| fig-pos: H
 df_1000 |>
   filter(year <= 20) |>
   ggplot(aes(x = year)) +
@@ -212,7 +215,6 @@ df_1000 |>
 #| label: fig-persist
 #| fig-cap: Relationship between persistence and `add_perc`
 #| echo: false
-#| fig-pos: H
 results |>
   ggplot(aes(x = add_perc, y = persistence)) +
   geom_point()
@@ -443,7 +445,6 @@ summ_for_table <- function(lhs = "lead_earn", rhs = "earn") {
 #| label: tbl-summ-stats
 #| tbl-cap: Means by accruals decile
 #| echo: false
-#| tbl-pos: H
 reg_data |>
   group_by(acc_decile) |>
   summarize(across(c(acc, earn, cfo), \(x) mean(x, na.rm = TRUE))) |>
@@ -454,7 +455,6 @@ reg_data |>
 #| label: tbl-table-2-pooled
 #| tbl-cap: Replication of Table 2 of Sloan (1996)
 #| echo: false
-#| tbl-pos: H
 fms <- list(lm(lead_earn ~ earn, data = reg_data),
             lm(lead_earn_decile ~ earn_decile, data = reg_data))
 
@@ -468,7 +468,6 @@ modelsummary(fms,
 #| label: tbl-2a
 #| tbl-cap: Industry-level persistence with actual earnings
 #| echo: false
-#| tbl-pos: H
 summ_for_table(lhs = "lead_earn", rhs = "earn") |> kable(digits = 4)
 ```
 
@@ -476,7 +475,6 @@ summ_for_table(lhs = "lead_earn", rhs = "earn") |> kable(digits = 4)
 #| label: tbl-2b
 #| tbl-cap: Industry-level persistence with earnings deciles
 #| echo: false
-#| tbl-pos: H
 summ_for_table(lhs = "lead_earn_decile", rhs = "earn_decile") |> kable(digits = 4)
 ```
 
@@ -484,7 +482,6 @@ summ_for_table(lhs = "lead_earn_decile", rhs = "earn_decile") |> kable(digits = 
 #| label: tbl-sloan-3
 #| tbl-cap: Replication of Table 3 of Sloan (1996)
 #| echo: false
-#| tbl-pos: H
 fms <- list(lm(lead_earn ~ acc + cfo, data = reg_data),
             lm(lead_earn_decile ~ acc_decile + cfo_decile, data = reg_data))
 
@@ -498,7 +495,6 @@ modelsummary(fms,
 #| label: tbl-3a
 #| tbl-cap: Industry-level persistence with earnings components
 #| echo: false
-#| tbl-pos: H
 summ_for_table(lhs = "lead_earn", rhs = "acc + cfo") |> kable(digits = 4)
 ```
 
@@ -506,7 +502,6 @@ summ_for_table(lhs = "lead_earn", rhs = "acc + cfo") |> kable(digits = 4)
 #| label: tbl-3b
 #| tbl-cap: Industry-level persistence with earnings-component deciles
 #| echo: false
-#| tbl-pos: H
 summ_for_table(lhs = "lead_earn_decile", rhs = "acc_decile + cfo_decile") |> kable(digits = 4)
 ```
 
@@ -522,7 +517,6 @@ mms <- list(lm(size_adj_ret ~ lead_earn + acc + cfo,
 #| label: tbl-5
 #| tbl-cap: Abnormal returns, earnings, and lagged components
 #| echo: false
-#| tbl-pos: H
 modelsummary(mms,
              estimate = "{estimate}{stars}",
              gof_map = c("nobs", "r.squared"),
@@ -533,7 +527,6 @@ modelsummary(mms,
 #| label: tbl-rational
 #| tbl-cap: Regressions for Abel and Mishkin (1983) test
 #| echo: false
-#| tbl-pos: H
 eff <- list(lm(size_adj_ret ~ acc + cfo, data = reg_data),
             lm(size_adj_ret ~ acc_decile + cfo_decile, data = reg_data))
 
@@ -607,7 +600,6 @@ reg_data_deciles <-
 #| eval: !expr exists("sim_reg_data")
 #| fig-cap: Persistence of net income by decile of income
 #| echo: true
-#| fig-pos: H
 reg_data_deciles |>
   filter(ni_decile %in% c(1, 10)) |>
   mutate(ni_decile = as.factor(ni_decile),
@@ -623,7 +615,6 @@ reg_data_deciles |>
 #| eval: !expr exists("sim_reg_data")
 #| fig-cap: Persistence of net income by decile of cash flows
 #| echo: true
-#| fig-pos: H
 reg_data_deciles |>
   filter(cfo_decile %in% c(1, 10)) |>
   mutate(cfo_decile = as.factor(cfo_decile),
@@ -639,7 +630,6 @@ reg_data_deciles |>
 #| eval: !expr exists("sim_reg_data")
 #| fig-cap: Persistence of net income by decile of accruals
 #| echo: true
-#| fig-pos: H
 reg_data_deciles |>
   filter(acc_decile %in% c(1, 10)) |>
   mutate(acc_decile = as.factor(acc_decile),
@@ -656,7 +646,6 @@ reg_data_deciles |>
 #| label: tbl-6
 #| tbl-cap: Partial replication of Table 6 of Sloan (1996)
 #| echo: false
-#| tbl-pos: H
 fm <-
   reg_data |>
   group_by(fyear, acc_decile) |>

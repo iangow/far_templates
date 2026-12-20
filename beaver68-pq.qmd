@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Beaver (1968)'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 The supplied setup caches only the local data frames needed for the questions.

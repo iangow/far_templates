@@ -2,7 +2,11 @@
 title: "Exercise template for 'Panel data'"
 author: Your name
 bibliography: book.bib
-format: html
+citeproc: true
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 ---
 
 # Exercise template for 'Panel data' {#sec-panel-data}

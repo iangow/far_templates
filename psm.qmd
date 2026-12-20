@@ -2,16 +2,11 @@
 title: "Exercise template for 'Matching'"
 author: Your name
 format:
-  pdf: 
-    colorlinks: true
-    geometry:
-      - left=2.5cm
-      - right=2.5cm
+  typst:
     papersize: a4
-    mainfont: TeX Gyre Pagella
-    mathfont: TeX Gyre Pagella Math
-    csl: journal-of-financial-economics.csl
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 ```{r}

@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Ball and Brown (1968)'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 The supplied replication setup executes with its code hidden.

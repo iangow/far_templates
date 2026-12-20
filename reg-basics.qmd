@@ -2,8 +2,9 @@
 title: "Exercise template for 'Regression fundamentals'"
 author: "Your name here"
 format:
-  html: default
-  pdf: default
+  typst:
+    papersize: a4
+    fig-format: pdf
 ---
 
 ```{r}

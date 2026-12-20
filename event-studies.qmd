@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Event studies'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 ```{r}
@@ -93,7 +97,6 @@ rets <-
 ```{r}
 #| echo: false
 #| label: fig-apple-rets
-#| fig-pos: H
 #| fig-height: 3
 #| warning: false
 #| fig-cap: Apple returns
@@ -118,7 +121,6 @@ apple_data |>
 ```{r}
 #| echo: false
 #| label: fig-apple-rets-zoom
-#| fig-pos: H
 #| fig-height: 3
 #| warning: false
 #| fig-cap: 'Apple returns: "Zoomed in"'
@@ -146,7 +148,6 @@ fms <- list("ret_mkt" = lm(ret_mkt ~ is_event, data = apple_data),
 
 ```{r}
 #| label: tbl-aapl
-#| tbl-pos: H
 #| tbl-cap: Regression analysis of Apple media events
 #| echo: false
 modelsummary(fms,
@@ -166,7 +167,6 @@ kable(as.data.frame(table(rets$ret_mkt > 0)),
 ```{r}
 #| echo: false
 #| label: fig-apple-rets-mkt
-#| fig-pos: H
 #| fig-height: 3
 #| fig-cap: Apple market-adjusted returns and media events
 #| fig-alt: "Plot of cumulative returns for Apple stock around periods involving Apple media events against the dates of those events. The mean of these returns is depicted as a horizontal line that is just below the x-axis."

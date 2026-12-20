@@ -1,7 +1,10 @@
 ---
 title: "Template for 'Financial statements: A first look'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 ---
 
 ```{r}

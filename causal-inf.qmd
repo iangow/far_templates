@@ -1,7 +1,10 @@
 ---
 title: "Exercise template for 'Causal inference'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 ---
 
 ```{r}
@@ -10,9 +13,6 @@ format: html
 library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
 library(modelsummary)
-if (knitr::is_latex_output()) {
-  knitr::knit_meta_add(list(rmarkdown::latex_dependency("float")))
-}
 ```
 
 ## Econometrics
@@ -45,7 +45,6 @@ fms <- list(lm(income ~ education, data = df),
 #| echo: false
 #| tbl-cap: Income regressed on education and other variables
 #| label: tbl-income
-#| tbl-pos: H
 modelsummary(fms,
              estimate = "{estimate}",
              statistic = NULL,
@@ -104,7 +103,6 @@ The results from these models are presented in the following table.
 #| message: false
 #| echo: false
 #| label: tbl-collider
-#| tbl-pos: H
 #| tbl-cap: Regression with collider variables
 modelsummary(fms_collider,
              estimate = "{estimate}{stars}",
@@ -166,7 +164,6 @@ fms_discrim <- list(
 ```{r}
 #| echo: false
 #| label: tbl-discrim
-#| tbl-pos: H
 #| tbl-cap: "Discrimination regressions"
 modelsummary(fms_discrim,
              estimate = "{estimate}{stars}",

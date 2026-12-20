@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Beyond OLS'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 ```{r}

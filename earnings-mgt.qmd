@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Earnings management'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 ```{r}
@@ -575,7 +579,6 @@ power_plot_data <- manip_df |> unnest(results)
 #| label: fig-power
 #| fig-cap: Power functions for tests of earnings management
 #| fig-height: 5
-#| fig-pos: H
 #| echo: false
 power_plot_data |>
   ggplot(aes(x = level, y = prop_reject)) +

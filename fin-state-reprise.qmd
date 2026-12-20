@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Financial statements: A second look'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 We have included a bibliography entry in the header information here.

@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Statistical inference'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 ```{r}
@@ -18,10 +22,6 @@ library(tidyr)         # nest()
 library(sandwich)      # NeweyWest()
 library(plm)           # pmg()
 library(fixest)        # se(), pvalue()
-
-if (knitr::is_latex_output()) {
-  knitr::knit_meta_add(list(rmarkdown::latex_dependency("float")))
-}
 ```
 
 ## Data-generating processes
@@ -159,7 +159,6 @@ clt_demo <- function(sample_size, n_samples, dgf) {
 #| label: fig-bimodal-clt-100
 #| echo: false
 #| fig-cap: "Histogram for sample means from bimodal distribution: $n = 100$"
-#| fig-pos: H
 clt_demo(sample_size = 100, n_samples = 10000, bimodal_dgf)
 ```
 
@@ -217,7 +216,6 @@ crit_value <- abs(qnorm(0.025))
 ```{r}
 #| label: tbl-rej-choice
 #| tbl-cap: Null hypothesis rejection rates for different approaches
-#| tbl-pos: H
 #| echo: false
 merged_stats |>
   mutate(sig_diff = abs(z_diff) > crit_value,
@@ -306,7 +304,6 @@ vcovs[["NW"]] <- vcovNW(fms[["NW"]])
 ```{r}
 #| label: tbl-ses-all
 #| tbl-cap: "Tests for $H_0: \\beta_1 = 0$"
-#| tbl-pos: H
 #| echo: false
 modelsummary(fms, 
              vcov = vcovs,

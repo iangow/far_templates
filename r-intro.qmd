@@ -1,7 +1,10 @@
 ---
 title: "Describing data"
 author: "Your name here"
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 ---
 
 ```{r}

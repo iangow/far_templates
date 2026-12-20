@@ -1,8 +1,12 @@
 ---
 title: "Exercise template for 'Post-earnings announcement drift'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 ```{r}
@@ -78,14 +82,12 @@ fyear_plot_data <-
 #| label: tbl-fyear
 #| tbl-cap: Regression of fiscal year on month indicators
 #| echo: false
-#| tbl-pos: H
 modelsummary(fms, estimate = "{estimate}", statistic = NULL,
              gof_map = "r.squared")
 ```
 
 ```{r}
 #| echo: true
-#| fig-pos: H
 #| label: fig-plot-sample
 #| fig-height: 3
 #| fig-cap: Plot of fyear against datadate for sample values
@@ -195,7 +197,6 @@ Can you speculate as to what might explain these facts?
 
 ```{r}
 #| echo: true
-#| fig-pos: H
 #| label: fig-ni-annual
 #| fig-cap: Sales and net income by quarter over decades
 #| fig-alt: "Plot shows the average proportion of sales and net income by quarter for each decade from the 1960s to the 2010s. Net income is generally highest in the second quarter. Sales are generally highest in the fourth quarter and next highest in the second quarter."
@@ -446,7 +447,6 @@ results_summ <-
 
 ```{r}
 #| echo: false
-#| fig-pos: H
 #| label: fig-table-3
 #| fig-cap: Plot of results like Table 3 of Foster (1977)
 #| fig-alt: "Plots of results analogous to those in Table 3 of Foster (1977).  The relative performance of the models differs across periods. Error rates are generally much higher for net income models than for sales models."
@@ -658,7 +658,6 @@ pead_base <- run_pead(1974, 1986)
 #| label: fig-pre
 #| fig-cap: Pre-announcement returns, 1974--1986
 #| echo: false
-#| fig-pos: H
 plot_pead(pead_base$plot_data, -60, 0)
 ```
 
@@ -666,7 +665,6 @@ plot_pead(pead_base$plot_data, -60, 0)
 #| label: fig-post
 #| fig-cap: Post-announcement returns, 1974--1986
 #| echo: false
-#| fig-pos: H
 plot_pead(pead_base$plot_data)
 ```
 

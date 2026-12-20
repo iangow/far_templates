@@ -29,8 +29,7 @@ const notes = {
   accruals: "The template also downloads portfolio returns from Ken French's website.",
   mechanisms: "This chapter has discussion questions only. Write your answers in prose.",
   "natural-revisited": "Keep causal-diagram.R in the project folder. The template also uses industry definitions from Ken French.",
-  glms: "The WRDS tables alone won't reproduce the application.",
-  psm: "Matching produces a PDF. You'll need a LaTeX installation."
+  glms: "The WRDS tables alone won't reproduce the application."
 };
 
 function showChapter() {
@@ -47,8 +46,7 @@ function showChapter() {
   const local = wrds && !pg;
   const stem = id + (local && !shared ? "-pq" : "");
   const file = stem + ".qmd";
-  const pdf = id === "psm";
-  const output = stem + (pdf ? ".pdf" : ".html");
+  const output = stem + ".pdf";
 
   source.hidden = !wrds;
   document.querySelectorAll("[data-file]").forEach(el => el.textContent = file);
@@ -60,8 +58,7 @@ function showChapter() {
   byId("extra").textContent = notes[id] || "";
   byId("extra").hidden = !notes[id];
   byId("standalone").textContent = "quarto render " + file + " --to html --embed-resources";
-  byId("single").hidden = pdf;
-  byId("tex").hidden = !pdf;
+  byId("html-output").textContent = stem + ".html";
   byId("sec-link").hidden = byId("sec").hidden = id !== "glms";
   byId("first-question").hidden = id !== "r-intro";
   for (const key of ["run-step", "code-tip", "example"]) byId(key).hidden = id === "mechanisms";

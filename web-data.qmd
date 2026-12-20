@@ -1,7 +1,10 @@
 ---
 title: "Importing data: Exercise template"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 ---
 
 This exercise uses `readxl`. If it is not installed, run the following code.

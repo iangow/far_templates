@@ -1,7 +1,11 @@
 ---
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 # Template for 'Natural experiments revisited' {#sec-natural-revisited}

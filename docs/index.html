@@ -111,7 +111,7 @@
       <div aria-live="polite">
         <dl>
           <dt>Open in RStudio</dt><dd><code data-file>r-intro.qmd</code></dd>
-          <dt>After Render, look for</dt><dd><code data-output>r-intro.html</code></dd>
+          <dt>After Render, look for</dt><dd><code data-output>r-intro.pdf</code></dd>
         </dl>
         <p id="data-note">No WRDS data needed.</p>
         <div id="data-link" hidden>
@@ -159,7 +159,8 @@ farr::check_data()</pre>
         <ol>
           <li><h3>Install R and RStudio</h3>
             <p>Install <a href="https://cloud.r-project.org/">R</a>, then <a href="https://posit.co/download/rstudio-desktop/">RStudio Desktop</a>.
-            RStudio includes <a href="https://quarto.org/">Quarto</a>, which turns your code and answers into a document.</p>
+            The current release of RStudio includes <a href="https://quarto.org/">Quarto</a> and <a href="https://quarto.org/docs/output-formats/typst.html">Typst</a>, which turn your code and answers into a PDF.
+            You do not need a separate Typst or LaTeX installation.</p>
           </li>
           <li><h3>Open the project</h3>
             <p><a href="https://github.com/iangow/far_templates/archive/refs/heads/main.zip">Download the ZIP</a> and extract it. On Windows, choose <strong>Extract All</strong>.
@@ -174,7 +175,7 @@ pak::pak(c("iangow/farr", "knitr", "rmarkdown",
           </li>
           <li><h3>Render your first document</h3>
             <p>Open <code>r-intro.qmd</code>, replace <code>Your name here</code> with your name, save and click <strong>Render</strong>.
-            Look for <em>Describing data</em>, your name and the first exercise about <code>cor_alt()</code> in <code>r-intro.html</code>.</p>
+            Look for <em>Describing data</em>, your name and the first exercise about <code>cor_alt()</code> in <code>r-intro.pdf</code>.</p>
             <p>Once you see them, <a href="#chapter">choose the chapter</a> you want to work on.</p>
           </li>
         </ol>
@@ -241,7 +242,6 @@ WRDS_ID=your_wrds_username</pre>
             <pre id="install">pak::pak(c("iangow/farr", "knitr", "rmarkdown",
   "dplyr", "forcats", "ggplot2", "lubridate", "tidyr"))</pre>
           </details>
-          <p id="tex" hidden>This template uses LaTeX. If you need it, install <a href="https://yihui.org/tinytex/">TinyTeX</a> before rendering.</p>
         </li>
         <li id="data-step" hidden>
           <h3>Check the data for <span data-chapter>Chapter 2</span></h3>
@@ -297,7 +297,8 @@ The price rose by two dollars.</pre>
         </li>
         <li><h3>Check your work</h3>
           <p>Save <code data-file>r-intro.qmd</code> and click <strong>Render</strong>.
-          Open <code data-output>r-intro.html</code> in the same folder. Check your name, answers and any results you refer to.
+          Open <code data-output>r-intro.pdf</code> in the same folder. Check your name, answers and any results you refer to.
+          If a line of R code runs off the page, break it after a comma or a pipe (<code>|&gt;</code>) and render again.
           To continue later, reopen the <code>.qmd</code> file.</p>
         </li>
       </ol>
@@ -327,10 +328,10 @@ causal_diagram(edges)</pre>
       <p>Send only the files your instructor requests. Keep the project folder, data, <code>.Renviron</code> and login details private.
       Code hidden in the output is still in <code data-file>r-intro.qmd</code>.</p>
       <details id="single">
-        <summary>How do I submit one HTML file?</summary>
+        <summary>How do I submit one HTML file instead of a PDF?</summary>
         <p>The usual HTML file may need its companion <code>_files</code> folder. For a single file, open RStudio's <strong>Terminal</strong> in the project and run</p>
         <pre id="standalone">quarto render r-intro.qmd --to html --embed-resources</pre>
-        <p>Check that the figures appear when you open a copy of <code data-output>r-intro.html</code> in a different folder.</p>
+        <p>Check that the figures appear when you open a copy of <code id="html-output">r-intro.html</code> in a different folder.</p>
       </details>
     </section>
 
@@ -343,6 +344,14 @@ causal_diagram(edges)</pre>
         <summary>R can't find a package or a chapter command</summary>
         <p>Open <code>far_templates.Rproj</code>, <a href="#chapter">choose your chapter</a> and install its <a href="#packages">R packages</a>. Restart R after updating packages.
         The new chapter commands require the GitHub version of <code>farr</code>. The GitHub repository for the R package <code>db2pq</code> is called <code>db2pqr</code>.</p>
+      </details>
+      <details>
+        <summary>A figure fails to render or a plot label has missing characters</summary>
+        <p>The templates use vector graphics so that plots stay sharp when enlarged. Embedding PDF figures requires Typst 0.14 or later.
+        Check with <code>quarto typst --version</code> in the Terminal. If needed, update RStudio or <a href="https://quarto.org/docs/download/">Quarto</a>.</p>
+        <p>If a label loses a character such as β, or a scatterplot makes your file very large, add these lines at the top of that R chunk to draw just that figure as a high-resolution PNG.</p>
+        <pre>#| dev: png
+#| dpi: 300</pre>
       </details>
       <details id="doctor">
         <summary>How can I check my WRDS settings?</summary>

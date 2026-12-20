@@ -15,7 +15,7 @@ For a course, follow the instructor's directions and AI policy.
 
 1. Install [R](https://cloud.r-project.org/) and [RStudio Desktop](https://posit.co/download/rstudio-desktop/). [Download the ZIP](https://github.com/iangow/far_templates/archive/refs/heads/main.zip), extract it and open `far_templates.Rproj`. The folder should contain `data_manifest.toml`, `book.bib` and the templates.
 2. Use the RStudio Console for R commands. If needed, run `install.packages("pak")`. Use the selected chapter's **R packages** link in the guide. The chapter data commands require the GitHub versions of `iangow/farr` and `iangow/db2pqr` plus `RcppTOML`. The latter repository installs the R package `db2pq`.
-3. For a first trial, use the [Chapter 2 setup](https://iangow.github.io/far_templates/#first). No WRDS login or data directory is needed. Have the reader enter their name in `r-intro.qmd`, save and click **Render**. Check for their name and the first exercise about `cor_alt()` in `r-intro.html`. Skip the trial if their setup already works.
+3. For a first trial, use the [Chapter 2 setup](https://iangow.github.io/far_templates/#first). No WRDS login or data directory is needed. Have the reader enter their name in `r-intro.qmd`, save and click **Render**. Check for their name and the first exercise about `cor_alt()` in `r-intro.pdf`. Skip the trial if their setup already works.
 
 ## DuckDB and WRDS
 
@@ -32,11 +32,11 @@ For a course, follow the instructor's directions and AI policy.
 - Direct PostgreSQL templates use `RPostgres` and the reader's PostgreSQL settings. Skip `db2pq`, the local WRDS checks and Parquet downloads. See the [book's setup instructions](https://iangow.github.io/far_book/intro.html#sec-install).
 - Chapter 23 needs additional files in `DATA_DIR` for either version. Read the [filing data notes](https://iangow.github.io/far_templates/?chapter=glms#sec). Keep `build_inputs` false for normal use. Confirm with the reader before rebuilding files or contacting the SEC.
 - Chapter 19 sources `causal-diagram.R` from the project folder. The template uses `ggraph` to draw a diagram from a table of arrows. The offline guide has an example under `#diagram`.
-- Chapter 25 produces a PDF and needs LaTeX. Other chapters normally render to HTML.
+- All exercise templates use Typst for PDF output. Recent RStudio releases bundle Quarto and Typst. Figures use R's PDF device by default and require Typst 0.14 or later. For a plot with missing glyphs or too many points, use `#| dev: png` and `#| dpi: 300` in that chunk.
 
 ## Verify the result
 
-Run code in order and respect optional or slow chunks. Save the template and render just the assigned chapter. For example, run `quarto render pead-pq.qmd` in the project Terminal or use **Render** in RStudio. Confirm the expected filename and results. For a single HTML file, use `quarto render pead-pq.qmd --to html --embed-resources`.
+Run code in order and respect optional or slow chunks. Save the template and render just the assigned chapter. For example, run `quarto render pead-pq.qmd` in the project Terminal or use **Render** in RStudio. Confirm the expected PDF filename and results. For a single HTML file, use `quarto render pead-pq.qmd --to html --embed-resources`.
 Only the reader should submit their work. Remind them to send just the files requested and to check for identifying information in hidden code.
 
 ## Maintaining the guide

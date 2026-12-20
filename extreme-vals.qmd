@@ -1,8 +1,13 @@
 ---
 title: "Exercise template for 'Extreme values and sensitivity analysis'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    number-sections: true
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 ```{r}

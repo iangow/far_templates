@@ -8,7 +8,7 @@ You can also open `docs/index.html` in your browser after extracting the ZIP.
 
 ## Getting started
 
-1. Install [R](https://cloud.r-project.org/) and [RStudio Desktop](https://posit.co/download/rstudio-desktop/).
+1. Install [R](https://cloud.r-project.org/) and the current release of [RStudio Desktop](https://posit.co/download/rstudio-desktop/).
 2. Download and extract the ZIP. Open `far_templates.Rproj` in RStudio. Keep the templates, bibliography and `data_manifest.toml` together.
    If you've already started on your answers, keep new downloads separate.
 3. In the R console, install the packages for Chapter 2.
@@ -20,12 +20,14 @@ You can also open `docs/index.html` in your browser after extracting the ZIP.
    ```
 
 4. Open `r-intro.qmd`, replace `Your name here` with your name, save and click **Render**.
-   Check for your name and the exercise about `cor_alt()` in `r-intro.html`.
+   Check for your name and the exercise about `cor_alt()` in `r-intro.pdf`.
 
 Chapters 2–5, 9, 17, 18 and 20 use no WRDS tables.
 Chapter 24 uses `comp.funda` for a worked example. Its exercises use the same template with either setup and need no WRDS data.
 Chapter 9 reads files from the web.
-Most templates produce HTML. Chapter 25 produces a PDF.
+All exercise templates produce a PDF using [Typst](https://quarto.org/docs/output-formats/typst.html), included with Quarto in recent versions of RStudio.
+You do not need to install LaTeX or Typst separately.
+If you need a single HTML file instead, run `quarto render r-intro.qmd --to html --embed-resources` in RStudio's Terminal, substituting your template's filename.
 
 ## Working with WRDS data
 
@@ -131,7 +133,6 @@ For chapters without WRDS tables, the same template works for everyone.
 Keep [book.bib](book.bib) and [causal-diagram.R](causal-diagram.R) alongside the templates.
 Chapter 19 uses the R file and the `ggraph` package to draw a causal diagram from a table of arrows. You can use them in other chapters too.
 See [Drawing a causal diagram](https://iangow.github.io/far_templates/#diagram) for an example.
-Chapter 25 also uses [the citation style](journal-of-financial-economics.csl).
 
 ## Help
 

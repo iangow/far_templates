@@ -1,8 +1,12 @@
 ---
 title: "Template for 'FFJR'"
 author: Your name
-format: html
+format:
+  typst:
+    papersize: a4
+    fig-format: pdf
 bibliography: book.bib
+citeproc: true
 ---
 
 The bibliography file is available from the [templates repository](https://github.com/iangow/far_templates/blob/main/README.md).
