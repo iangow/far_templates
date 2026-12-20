@@ -400,6 +400,12 @@ reg_data <-
   inner_join(size_adj_rets, by = c("gvkey", "datadate"))
 ```
 
+For each stock, we compound the available monthly returns in `crsp.msf` and subtract the size portfolio's return for the full twelve months.
+The variable `n_months` counts rows, including those for which `ret` is missing.
+If all the monthly stock returns are missing, `size_adj_ret` is missing.
+We make no separate adjustment for delisting returns.
+Requiring twelve nonmissing returns could introduce survivorship bias by excluding firms that delist during the holding period.
+
 ```{r}
 #| include: false
 run_table_ind <- function(sic2, lhs = "lead_earn", rhs = "earn") {
@@ -676,7 +682,7 @@ The supplied hedge portfolio return is `r prettyNum(hedge_ret, digits = 4)`, wit
 
 ### Discussion questions
 
-1. In estimating the hedge portfolio regression, we included a line `summarize(size_adj_ret = mean(size_adj_ret))`.
+1. In estimating the hedge portfolio regression, we used `summarize()` to calculate `mean(size_adj_ret, na.rm = TRUE)` for each combination of `fyear` and `acc_decile`.
 Why is this step important?
 
 2. @Green:2011wu [p. 797] say "the simplicity of the accruals strategy and the size of the returns it generates have led some scholars to conclude that the anomaly is illusory.
