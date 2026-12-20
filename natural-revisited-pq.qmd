@@ -758,11 +758,12 @@ Does this make a difference to the results?
 How would you modify the code above to do this here?
 Does excluding 2004 here make a significant difference?
 
-6. What is the range of values for `year` in `sho_accruals`?
+6. What is the range of calendar years in `sho_accruals`, as derived from `datadate`?
 Does this suggest any issues with the code `post = year %in% c(2008, 2009, 2010)` above?
 If so, does fixing any issue have an impact on the results reported above?
+If you change `reg_year_fe()`, use the revised definition for Exercises 7 and 8.
 
-7. Would it make sense, in creating `perf` above, if we instead calculated `ib_at` as `if_else(at > 0, ib / at, NA))`?
+7. Would it make sense, in creating `perf` above, if we instead calculated `ib_at` as `if_else(at > 0, ib / at, NA)`?
 What is the effect on the regression results if we use this modified calculation of `ib_at`?
 What do @Kothari:2005aa recommend on this point?
 (*Hint*: Use `pm_lag = FALSE` where applicable.)
@@ -773,6 +774,9 @@ Nonetheless, the FHK results are robust to winsorizing the accrual measures at t
 Does this claim hold up in the reproduction above?
 What happens if the `filter()` on `abs(acc_at) <= 1` is removed from the code above?
 (*Hint*: Use `drop_extreme = FALSE` where applicable.)
+
+After Exercise 8, restore the original definition of `reg_year_fe()` for the rest of the chapter.
+You can do this by running `reg_year_fe <- reg_year_fe_original`.
 
 9. Explain what each line of the function `plot_coefficients()` before the line starting with `ggplot()` is doing.
 (*Hint*: It may be helpful to store the model that is fed to the function above in the variable `model` and then run the function line by line.)
@@ -794,6 +798,7 @@ get_coef_rand <- function(i) {
     sho_accruals |>
     select(gvkey, pilot) |>
     distinct() |>
+    arrange(gvkey) |>
     mutate(pilot = sample(pilot, size = length(pilot), replace = FALSE))
   
   reg_data_alt <-
@@ -827,45 +832,61 @@ rand_results <-
 ```{r}
 #| label: ri_models
 #| cache: true
-#| cache.vars: ["fms", "vcovs"]
+#| cache.vars: ["fms"]
 #| dependson: sho_accruals, reg_functions, rand_results
-fms <- list(reg_year_fe(sho_accruals, firm_fe = TRUE, cl_2 = FALSE),
-            reg_year_fe(sho_accruals, firm_fe = TRUE, cl_2 = TRUE))
-fms[[3]] <- fms[[2]]
-vcovs <- list(vcov(fms[[1]]), vcov(fms[[2]]))
-ri_vcov <- vcovs[[1]]
-ri_vcov["pilotTRUE:duringTRUE", "pilotTRUE:duringTRUE"] <- var(rand_results[["pilotTRUE:duringTRUE"]])
-ri_vcov["pilotTRUE:postTRUE", "pilotTRUE:postTRUE"] <- var(rand_results[["pilotTRUE:postTRUE"]])
-vcovs[[3]] <- ri_vcov
+fms <- list(reg_year_fe(sho_accruals, controls = TRUE, firm_fe = TRUE,
+                        cl_2 = FALSE),
+            reg_year_fe(sho_accruals, controls = TRUE, firm_fe = TRUE,
+                        cl_2 = TRUE))
+```
+
+```{r}
+ri_terms <- c("pilotTRUE:duringTRUE", "pilotTRUE:postTRUE")
+clustered_results <-
+  map2(fms, c("CL-i", "CL-2"), \(fit, method) {
+    tidy(fit) |>
+      filter(term %in% ri_terms) |>
+      transmute(term, method, estimate, std_error = std.error,
+                p_value = p.value)
+  }) |>
+  list_rbind()
+
+ri_vcov <- vcov(fms[[1]])
+diag(ri_vcov)[ri_terms] <- map_dbl(rand_results[ri_terms], var)
+
+ri_results <-
+  tidy(fms[[1]], vcov = ri_vcov) |>
+  filter(term %in% ri_terms) |>
+  transmute(term, method = "RI", estimate, std_error = std.error,
+            p_value = p.value)
+
+ri_comparison <-
+  bind_rows(clustered_results, ri_results) |>
+  mutate(method = factor(method, levels = c("CL-i", "CL-2", "RI"))) |>
+  arrange(term, method)
 ```
 
 ```{r}
 #| label: tbl-rand-inf
 #| echo: false
-#| warning: false
-#| output: asis
 #| tbl-cap: Results with randomization inference
-se_notes <- tribble(~term,  ~`1`,  ~`2`, ~`3`,
-                    "SEs", "CL-i", "CL-2", "RI")
-
-modelsummary(fms, vcov = vcovs, 
-             estimate = "{estimate}{stars}",
-             gof_map = "nobs",
-             stars = c("*" = .1, "**" = 0.05, "***" = .01),
-             coef_omit = "^(during|post|pilot)TRUE$",
-             add_rows = se_notes)
+knitr::kable(ri_comparison, digits = 4)
 ```
+
+CL-i clusters by firm and CL-2 clusters by firm and fiscal year.
+RI uses the standard deviation of the randomized coefficients for each treatment interaction as its standard error.
+The RI p-values in @tbl-rand-inf are approximate two-sided p-values based on t-statistics.
 
 ### Exercises
 
-1. In the function `get_coef_rand()`, we first created the data set `treatment`, then merged this with `reg_data_alt`.
+1. In the function `get_coef_rand()`, we first created the firm-level data set `treatment`, then merged it with the observations from `sho_accruals` to create `reg_data_alt`.
 Why did we do it this way rather than simply applying the line `mutate(pilot = sample(pilot, size = length(pilot), replace = FALSE))` directly to `reg_data_alt`?
 
 2. Using randomization inference, calculate a p-value for a one-sided alternative hypothesis that $H_1: \beta < 0$ where $\beta$ is the coefficient on $\mathit{PILOT} \times \mathit{DURING}$.
-(*Hint*: You should not need to run the randomization again; modifying the calculation of `p_value` should suffice.)
+(*Hint*: You should not need to run the randomization again.)
 
 3. What is the empirical standard error implied by the distribution of coefficients in `rand_results`?
-Is it closer to the two-way cluster robust standard errors obtained in estimating with `cl_2 = TRUE` or with `cl_2 = FALSE`?
+Is it closer to the standard error clustered by firm and fiscal year (`cl_2 = TRUE`) or to the one clustered by firm alone (`cl_2 = FALSE`)?
 Why might it be preferable to calculate p-values under randomization inference using the empirical distribution of the test statistic, instead of calculating these from t-statistics based on the estimated coefficient and the empirical standard error?
 Would we get different p-values using the former approach?
 
