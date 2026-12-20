@@ -13,7 +13,6 @@ library(dplyr)
 library(farr)
 library(ggplot2)
 library(modelsummary)
-library(kableExtra)    # kbl()  
 library(purrr)         # map(), map_vec(), map_df()
 library(tidyr)         # nest()
 library(sandwich)      # NeweyWest()
@@ -228,7 +227,7 @@ merged_stats |>
             prop_sig_diff_alt = mean((sig_1 & !sig_0) | (sig_0 & !sig_1)),
             prop_sig_diff_choice = mean(sig_diff | (sig_1 & !sig_0) |
                                           (sig_0 & !sig_1))) |>
-  kbl(booktabs = TRUE)
+  knitr::kable(format = "pipe")
 ```
 
 ### Discussion question

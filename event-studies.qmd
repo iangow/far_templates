@@ -287,9 +287,7 @@ Does your approach differ from the bootstrapping approach used in @Zhang:2007tv?
 How can these sets of results be reconciled?
 What steps would you look to undertake to evaluate the conflicting claims of the two papers?
 
-```{=latex}
-\clearpage
-```
+{{< pagebreak >}}
 
 #### @Khan:2017wa
 

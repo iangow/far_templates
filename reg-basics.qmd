@@ -15,7 +15,6 @@ library(ggplot2)
 library(farr)
 library(modelsummary)
 library(tidyr)         # pivot_wider()
-library(kableExtra)    # kbl()
 library(fixest)        # feols()
 ```
 
@@ -85,7 +84,7 @@ If we wanted to be explicit, what value would we need to provide for that argume
 
 ```{r}
 #| echo: false
-mean_by_grade |> kbl(booktabs = TRUE, digits = 3)
+mean_by_grade |> knitr::kable(format = "pipe", digits = 3)
 ```
 
 3. Why is there no estimated coefficient for `factor(grade)5` in `fm_grade`?
@@ -104,7 +103,7 @@ fm_dd_fe <- lm(score ~ treat * post + factor(grade),
 ```{r}
 #| echo: false
 tibble(term = names(coef(fm_dd_fe)), estimate = coef(fm_dd_fe)) |>
-  kbl(booktabs = TRUE, digits = 4)
+  knitr::kable(format = "pipe", digits = 4)
 ```
 
 5.  In words, what are we doing to create `camp_scores_demean`?
@@ -119,7 +118,7 @@ All of them? Some of them? None of them?
 camp_scores_demean |>
   group_by(grade, treat) |> 
   summarize(score = mean(score), .groups = "drop") |>
-  kbl(booktabs = TRUE, digits = 4)
+  knitr::kable(format = "pipe", digits = 4)
 ```
 
 7.  The `feols()` function from the `fixest` package offers a succinct syntax for adding fixed effects and uses computationally efficient algorithms (much like our demeaning approach above) in estimating these.

@@ -373,7 +373,8 @@ modelsummary(fms,
 ```
 
 
-\newpage
+{{< pagebreak >}}
+
 ## Discussion questions
 
 1. Given the evidence presented in the simulation, how do you interpret the regression results presented in @tbl-big4-actual?

@@ -13,7 +13,6 @@ library(farr)
 library(ggplot2)
 library(dbplyr)      # window_order()
 library(lubridate)   # floor_date()
-library(kableExtra)
 
 if (knitr::is_latex_output()) {
   knitr::knit_meta_add(list(rmarkdown::latex_dependency("float")))
@@ -217,7 +216,7 @@ can you conclude that the CCM-based match is preferred to the CUSIP-based match 
 #| echo: false
 funda_link_combined |>
   count(same_permno, same_permco) |>
-  kbl(booktabs = TRUE)
+  knitr::kable(format = "pipe")
 ```
 
 ```{r}
@@ -227,7 +226,7 @@ funda_link_combined |>
 #| echo: false
 funda_link_combined |>
   count(has_permno_ccm, has_permno_cusip) |>
-  kbl(booktabs = TRUE)
+  knitr::kable(format = "pipe")
 ```
 
 9. General Motors Corporation declared bankruptcy in June 2009.
