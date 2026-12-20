@@ -90,10 +90,12 @@ admissions <- tibble(
 
 ```{r}
 #| include: false
-fms <- list(lm(interview ~ test, data = admissions),
-            lm(interview ~ test, data = admissions, subset = !admitted),
-            lm(interview ~ test, data = admissions, subset = admitted),
-            lm(interview ~ test * admitted, data = admissions))
+fms_collider <- list(
+  lm(interview ~ test, data = admissions),
+  lm(interview ~ test, data = admissions, subset = !admitted),
+  lm(interview ~ test, data = admissions, subset = admitted),
+  lm(interview ~ test * admitted, data = admissions)
+)
 ```
 
 The results from these models are presented in the following table.
@@ -104,7 +106,7 @@ The results from these models are presented in the following table.
 #| label: tbl-collider
 #| tbl-pos: H
 #| tbl-cap: Regression with collider variables
-modelsummary(fms,
+modelsummary(fms_collider,
              estimate = "{estimate}{stars}",
              statistic = NULL,
              gof_map = c("nobs", "r.squared"),
@@ -132,6 +134,8 @@ Why or why not?
 
 ## Causal diagrams: Formalities
 
+Use `df` for the income data and `fms` for the models in @tbl-income.
+
 ### Exercises
 
 1. Draw the DAG for the structural model above relating intelligence, industriousness, education, and income.
@@ -146,15 +150,17 @@ For each $x$ variable, identify the sets of conditioning variables that satisfy 
 n <- 100000
 
 set.seed(2023)
-df <- tibble(
+disc_df <- tibble(
   female = runif(n) >= 0.5,
   discrimination = female,
   occupation = 1 + 0 * female - 2 * discrimination + rnorm(n),
   salary = 1 - 1 * discrimination + 2 * occupation + rnorm(n) 
 )
 
-fms <- list(lm(salary ~ female, data = df),
-            lm(salary ~ female + occupation, data = df))
+fms_discrim <- list(
+  lm(salary ~ female, data = disc_df),
+  lm(salary ~ female + occupation, data = disc_df)
+)
 ```
 
 ```{r}
@@ -162,7 +168,7 @@ fms <- list(lm(salary ~ female, data = df),
 #| label: tbl-discrim
 #| tbl-pos: H
 #| tbl-cap: "Discrimination regressions"
-modelsummary(fms,
+modelsummary(fms_discrim,
              estimate = "{estimate}{stars}",
              statistic = NULL,
              gof_map = c("nobs", "r.squared"),
