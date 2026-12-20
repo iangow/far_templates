@@ -68,7 +68,8 @@ iv = []
 panel-data = ["comp.funda", "compseg.names_seg", "compseg.seg_customer"]
 rdd = ["comp.funda", "crsp.ccmxpf_lnkhist", "crsp.dsf", "ff.factors_daily"]
 # Routine use requires comp.funda, prepared local files and SEC indexes.
-# Rebuilding also needs the 10X Summaries CSV and CRSP. The WRDS tables alone are insufficient.
+# Exercise 1 and the optional rebuild use RAW_DATA_DIR/glms/lm_10x_summary.csv.
+# The rebuild also needs CRSP.
 glms = ["comp.funda", "crsp.ccmxpf_lnkhist", "crsp.dsf"]
 extreme-vals = ["comp.funda"]
 psm = ["comp.company", "comp.funda", "comp.r_auditors"]

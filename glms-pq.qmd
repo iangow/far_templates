@@ -72,9 +72,12 @@ What do you think best explains any differences?
 
 ## Application: Complexity and voluntary disclosure
 
-The application uses the CSV, SEC indexes and derived inputs prepared in [the book's data-collection section](https://iangow.github.io/far_book/glms.html#sec-rep-cmplx).
-The optional preparation code below is retained in the source; set `build_inputs = TRUE` to run it when starting with the required raw data.
-For routine runs, it reuses the event-date, trading-date and liquidity files, constructs voluntary-disclosure counts from the source SEC indexes, and prepares current Compustat controls.
+Follow [the book's data-collection steps](https://iangow.github.io/far_book/glms.html#sec-rep-cmplx) before running the application.
+Use the same `RAW_DATA_DIR` and `DATA_DIR` settings as in the book.
+The first exercise uses the original Loughran–McDonald CSV at `RAW_DATA_DIR/glms/lm_10x_summary.csv`.
+Leave `build_inputs <- FALSE` to reuse the prepared Parquet files in `DATA_DIR/glms` and the quarterly SEC indexes in `DATA_DIR/edgar`.
+The code constructs voluntary-disclosure counts from the SEC indexes and prepares current Compustat controls.
+Set `build_inputs <- TRUE` only to rebuild the inputs.
 
 
 ```{r}
@@ -122,7 +125,11 @@ if (!dir.exists(project_dir)) dir.create(project_dir)
 
 ```{r}
 #| include: false
-lm_data <- file.path(project_dir, "lm_10x_summary.csv")
+raw_data_dir <- Sys.getenv("RAW_DATA_DIR")
+if (!nzchar(raw_data_dir)) {
+  stop("Set RAW_DATA_DIR to the folder containing glms/lm_10x_summary.csv.")
+}
+lm_data <- file.path(raw_data_dir, "glms", "lm_10x_summary.csv")
 lm_10x_summary_sql <- str_c("SELECT * FROM read_csv('", lm_data, "')")
 convert_names <- function(df) rename_with(df, tolower)
 build_inputs <- FALSE
@@ -616,6 +623,15 @@ modelsummary(map(fms, get_coefs),
 
 ### Exercises
 
+```{r}
+#| label: glms-exercise-data
+#| include: false
+#| cache: false
+db <- dbConnect(duckdb::duckdb())
+lm_10x_summary <- load_parquet(db, "lm_10x_summary", schema = "glms")
+filing_10k_merged <- load_parquet(db, "filing_10k_merged", schema = "glms")
+```
+
 1. Instead of `tbl(db, sql(lm_10x_summary_sql))`, we could have used `read_csv(lm_data, show_col_types = FALSE)`.
 What benefits do you see from using the former option? (*Hint*: Try both versions of the code and perhaps use `system.time()` to evaluate processing times.)
 
@@ -624,6 +640,13 @@ Check that this is a valid primary key.
 
 3. What primary key could we use for `filing_10k_merged`?
 Check that this is a valid primary key.
+
+```{r}
+#| include: false
+#| cache: false
+# Run this chunk after completing the first three exercises.
+dbDisconnect(db)
+```
 
 4. From @fig-complex-ts, do you observe a change in measures of liquidity around 10-K filing dates?
 Why (or why not) would we expect to see a change around these events?

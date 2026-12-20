@@ -215,10 +215,14 @@ WRDS_ID=your_wrds_username</pre>
       </details>
       <details id="sec" hidden>
         <summary>Chapter 23 · Prepare the filing data</summary>
-        <p>Both templates for <em>Beyond OLS</em> need <code>DATA_DIR</code>, the quarterly SEC indexes in <code>edgar</code> and four prepared Parquet files in <code>glms</code>.
-        Check for <code>filing_10k_merged</code>, <code>event_dates</code>, <code>trading_dates</code> and <code>liquidity</code>.</p>
-        <p>Follow the book's <a href="https://iangow.github.io/far_book/glms.html#sec-rep-cmplx">data collection steps</a> first.
-        For a routine render, leave <code>build_inputs &lt;- FALSE</code>. Rebuilding inside the template also requires the Loughran–McDonald 10X Summaries CSV at <code>glms/lm_10x_summary.csv</code> under <code>DATA_DIR</code>.
+        <p>For either template, follow the book's <a href="https://iangow.github.io/far_book/glms.html#sec-rep-cmplx">data collection steps</a> first.
+        In the template project's <code>.Renviron</code> file, point <code>RAW_DATA_DIR</code> and <code>DATA_DIR</code> to the folders you used for the book. Restart R if you change these settings.</p>
+        <ul>
+          <li>For the first exercise, keep the original Loughran–McDonald 10X Summaries CSV at <code>RAW_DATA_DIR/glms/lm_10x_summary.csv</code>.</li>
+          <li>Check for five Parquet files in <code>DATA_DIR/glms</code> named <code>lm_10x_summary.parquet</code>, <code>filing_10k_merged.parquet</code>, <code>event_dates.parquet</code>, <code>trading_dates.parquet</code> and <code>liquidity.parquet</code>.</li>
+          <li>Check for the quarterly SEC indexes in <code>DATA_DIR/edgar</code>.</li>
+        </ul>
+        <p>Leave <code>build_inputs &lt;- FALSE</code> to reuse these files. Set it to <code>TRUE</code> only to rebuild the inputs.
         Before downloading indexes, replace the example <code>HTTPUserAgent</code> with your organization and email address locally.</p>
       </details>
     </section>
