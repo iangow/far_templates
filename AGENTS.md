@@ -31,7 +31,8 @@ For a course, follow the instructor's directions and AI policy.
 
 - Direct PostgreSQL templates use `RPostgres` and the reader's PostgreSQL settings. Skip `db2pq`, the local WRDS checks and Parquet downloads. See the [book's setup instructions](https://iangow.github.io/far_book/intro.html#sec-install).
 - Chapter 23 needs additional files in `DATA_DIR` for either version. Read the [filing data notes](https://iangow.github.io/far_templates/?chapter=glms#sec). Keep `build_inputs` false for normal use. Confirm with the reader before rebuilding files or contacting the SEC.
-- Chapter 19 uses TikZ. Chapter 25 produces a PDF and needs LaTeX. Other chapters normally render to HTML.
+- Chapter 19 sources `causal-diagram.R` from the project folder. The template uses `ggraph` to draw a diagram from a table of arrows. The offline guide has an example under `#diagram`.
+- Chapter 25 produces a PDF and needs LaTeX. Other chapters normally render to HTML.
 
 ## Verify the result
 

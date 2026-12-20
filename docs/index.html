@@ -90,7 +90,7 @@
         <optgroup label="Causal Inference">
           <option value="natural" data-packages="dplyr ggplot2">17. Natural experiments</option>
           <option value="mechanisms" data-packages="">18. Causal mechanisms</option>
-          <option value="natural-revisited" data-packages="DBI broom duckdb fixest furrr modelsummary tidyverse" data-pg-packages="DBI RPostgres broom fixest furrr modelsummary tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dseexchdates crsp.dsf crsp.mse crsp.msf crsp.stocknames" data-book-only="crsp.dsf">19. Natural experiments revisited</option>
+          <option value="natural-revisited" data-packages="DBI broom duckdb fixest furrr ggraph modelsummary tidyverse" data-pg-packages="DBI RPostgres broom fixest furrr ggraph modelsummary tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dseexchdates crsp.dsf crsp.mse crsp.msf crsp.stocknames" data-book-only="crsp.dsf">19. Natural experiments revisited</option>
           <option value="iv" data-packages="dplyr fixest modelsummary">20. Instrumental variables</option>
           <option value="panel-data" data-packages="DBI duckdb fixest modelsummary tidyverse" data-pg-packages="DBI RPostgres fixest modelsummary tidyverse" data-tables="comp.funda compseg.names_seg compseg.seg_customer">21. Panel data</option>
           <option value="rdd" data-packages="DBI dbplyr digest duckdb fixest modelsummary rdrobust tidyverse" data-pg-packages="DBI RPostgres dbplyr digest fixest modelsummary rdrobust tidyverse" data-tables="comp.funda crsp.ccmxpf_lnkhist crsp.dsf ff.factors_daily">22. Regression discontinuity designs</option>
@@ -301,6 +301,28 @@ The price rose by two dollars.</pre>
           To continue later, reopen the <code>.qmd</code> file.</p>
         </li>
       </ol>
+      <details id="diagram">
+        <summary>Drawing a causal diagram</summary>
+        <p>Each row of <code>edges</code> draws an arrow from one variable to another.
+        The first row below says that X affects Y. The <code>ggraph</code> package arranges the variables.</p>
+        <p>The Chapter 19 package list includes <code>ggraph</code>. For other chapters, install it once in the R console.</p>
+        <pre>pak::pak("ggraph")</pre>
+        <p>Keep <code>causal-diagram.R</code> alongside your template and put this code in an R chunk.</p>
+        <pre>#| fig-height: 2
+#| message: false
+library(ggraph)
+source("causal-diagram.R")
+
+edges &lt;- tibble::tribble(
+  ~from, ~to,
+  "X",   "Y",
+  "Z",   "Y"
+)
+
+causal_diagram(edges)</pre>
+        <p>Try adding a comma after the last row and a new row <code>"Z", "X"</code>.
+        Render again to see the new arrow. Use the same spelling each time you refer to a variable.</p>
+      </details>
       <h3 id="submit">Submitting work for a class</h3>
       <p>Send only the files your instructor requests. Keep the project folder, data, <code>.Renviron</code> and login details private.
       Code hidden in the output is still in <code data-file>r-intro.qmd</code>.</p>

@@ -128,7 +128,10 @@ For chapters without WRDS tables, the same template works for everyone.
 
 ### Other files
 
-The ZIP includes [book.bib](https://raw.githubusercontent.com/iangow/far_templates/main/book.bib), [the citation style](journal-of-financial-economics.csl) and [the TikZ template](tikz_template.tex).
+Keep [book.bib](book.bib) and [causal-diagram.R](causal-diagram.R) alongside the templates.
+Chapter 19 uses the R file and the `ggraph` package to draw a causal diagram from a table of arrows. You can use them in other chapters too.
+See [Drawing a causal diagram](https://iangow.github.io/far_templates/#diagram) for an example.
+Chapter 25 also uses [the citation style](journal-of-financial-economics.csl).
 
 ## Help
 

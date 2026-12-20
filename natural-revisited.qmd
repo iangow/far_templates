@@ -894,24 +894,26 @@ Would we get different p-values using the former approach?
 
 ## Causal diagrams {#sec-fhk-diagrams}
 
-```{tikz}
-%| label: fig-sho-causal
-%| echo: false
-%| fig-cap: Effects of Reg SHO on accruals
-%| out-width: "62%"
-%| engine-opts:
-%|   template: "tikz_template.tex"
-\begin{tikzpicture}
-  \node[rectangle] (X) {Reg SHO};
-  \node[right = 1 of X] (Y) {Accruals};
-  \node[below = 1 of X] (Z1) {Performance};
-  \node[right = 1 of Z1] (Z2) {Sales growth};
-  \node[right = 1 of Z2] (Z3) {PP\&E};
-  \draw (X) edge (Y);
-  \draw (Z1) edge (Y);
-  \draw (Z2) edge (Y);
-  \draw (Z3) edge (Y);
-\end{tikzpicture}
+```{r}
+#| label: fig-sho-causal
+#| echo: false
+#| message: false
+#| fig-width: 6.5
+#| fig-height: 2.25
+#| fig-cap: Effects of Reg SHO on accruals
+#| fig-alt: "Arrows point from Reg SHO, performance, sales growth and PP&E to accruals."
+library(ggraph)
+source("causal-diagram.R")
+
+edges <- tribble(
+  ~from,          ~to,
+  "Reg SHO",      "Accruals",
+  "Performance",  "Accruals",
+  "Sales growth", "Accruals",
+  "PP&E",         "Accruals"
+)
+
+causal_diagram(edges)
 ```
 
 ### Discussion questions
