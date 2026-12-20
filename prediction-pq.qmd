@@ -15,6 +15,11 @@ library(furrr)
 library(rpart)
 library(rpart.plot)
 library(glmnet)
+
+# Invalidate saved boosting results when the package implementation changes.
+farr_boost_cache_key <- digest::digest(list(
+  packageVersion("farr"), deparse(body(rusboost)),
+  deparse(body(getS3method("predict", "rusboost")))))
 ```
 
 ```{r}
@@ -458,8 +463,8 @@ table_results <- function(results, ...) {
 
 ```{r}
 #| include: false
-optim_ada <- tibble(size = 50, learn_rate = 0.1, maxdepth = 7)
-optim_rus <- tibble(size = 300, learn_rate = 0.01, maxdepth = 15, ir = 2)
+optim_ada <- tibble(size = 30, learn_rate = 1, maxdepth = 3)
+optim_rus <- tibble(size = 100, learn_rate = 0.5, maxdepth = 5, ir = 1)
 plan(multisession, workers = min(2L, future::availableCores()))
 ```
 
@@ -469,7 +474,7 @@ plan(multisession, workers = min(2L, future::availableCores()))
 #| cache: true
 #| cache.vars: [boost_cv]
 #| dependson: prediction-models
-#| cache.extra: !expr digest::digest(list(optim_ada, optim_rus, body(get_auc), body(rus_predict), body(fit_rus_model)))
+#| cache.extra: !expr digest::digest(list(farr_boost_cache_key, optim_ada, optim_rus, body(get_auc), body(rus_predict), body(fit_rus_model)))
 boost_cv <- tibble(
   algorithm = c("AdaBoost", "RUSBoost"),
   auc = c(get_auc(size = optim_ada$size, rus = FALSE,
@@ -484,7 +489,7 @@ boost_cv <- tibble(
 #| cache: true
 #| cache.vars: [results_ada, results_rus]
 #| dependson: prediction-models
-#| cache.extra: !expr digest::digest(list(features, aaer_long, test_dates, optim_ada, optim_rus, body(train_model), body(test_model), body(fit_test)))
+#| cache.extra: !expr digest::digest(list(farr_boost_cache_key, features, aaer_long, test_dates, optim_ada, optim_rus, body(train_model), body(test_model), body(fit_test)))
 plan(multisession, workers = min(2L, future::availableCores()))
 results_ada <- future_map(test_years, fit_test, features = features,
                           size = optim_ada$size, rus = FALSE,
@@ -498,8 +503,10 @@ results_rus <- future_map(test_years, fit_test, features = features,
                           .options = furrr_options(seed = 2021))
 ```
 
-The supplied boosting settings are those embedded in the book's existing tuning output.
-The cross-validation scores and chronological test scores below are recomputed on the current data using those settings; the full tuning grids are not rerun in these companions.
+The book selected these settings by maximizing cross-validated AUC after the correction to the tree weights in `farr`.
+AdaBoost uses `r optim_ada$size` trees, a learning rate of `r optim_ada$learn_rate` and a maximum depth of `r optim_ada$maxdepth`.
+RUSBoost uses `r optim_rus$size` trees, a learning rate of `r optim_rus$learn_rate`, a maximum depth of `r optim_rus$maxdepth` and an undersampling ratio of `r optim_rus$ir`.
+This template recomputes the cross-validation and test results for these settings without rerunning the full tuning grids.
 
 ```{r}
 #| label: tbl-boost-cv-supplied
