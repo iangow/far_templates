@@ -27,7 +27,6 @@ Chapter 24 uses `comp.funda` for a worked example. Its exercises use the same te
 Chapter 9 reads files from the web.
 All exercise templates produce a PDF using [Typst](https://quarto.org/docs/output-formats/typst.html), included with Quarto in recent versions of RStudio.
 You do not need to install LaTeX or Typst separately.
-If you need a single HTML file instead, run `quarto render r-intro.qmd --to html --embed-resources` in RStudio's Terminal, substituting your template's filename.
 
 ## Working with WRDS data
 
@@ -135,6 +134,8 @@ Chapter 19 uses the R file and the `ggraph` package to draw a causal diagram fro
 See [Drawing a causal diagram](https://iangow.github.io/far_templates/#diagram) for an example.
 
 ## Help
+
+If your instructor requires an HTML file, run `quarto render r-intro.qmd --to html --embed-resources` in RStudio's Terminal, substituting your template's filename.
 
 For setup help you can give an AI assistant [these instructions](AGENTS.md) and the filename of your template.
 Follow your course's AI policy. Keep your answers, settings, passwords and data private.

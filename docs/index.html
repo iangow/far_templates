@@ -327,12 +327,6 @@ causal_diagram(edges)</pre>
       <h3 id="submit">Submitting work for a class</h3>
       <p>Send only the files your instructor requests. Keep the project folder, data, <code>.Renviron</code> and login details private.
       Code hidden in the output is still in <code data-file>r-intro.qmd</code>.</p>
-      <details id="single">
-        <summary>How do I submit one HTML file instead of a PDF?</summary>
-        <p>The usual HTML file may need its companion <code>_files</code> folder. For a single file, open RStudio's <strong>Terminal</strong> in the project and run</p>
-        <pre id="standalone">quarto render r-intro.qmd --to html --embed-resources</pre>
-        <p>Check that the figures appear when you open a copy of <code id="html-output">r-intro.html</code> in a different folder.</p>
-      </details>
     </section>
 
     <section id="help">
@@ -352,6 +346,12 @@ causal_diagram(edges)</pre>
         <p>If a label loses a character such as β, or a scatterplot makes your file very large, add these lines at the top of that R chunk to draw just that figure as a high-resolution PNG.</p>
         <pre>#| dev: png
 #| dpi: 300</pre>
+      </details>
+      <details id="single">
+        <summary>My instructor requires an HTML file</summary>
+        <p>To save your answers and figures in a single HTML file, open RStudio's <strong>Terminal</strong> in the project and run</p>
+        <pre id="standalone">quarto render r-intro.qmd --to html --embed-resources</pre>
+        <p>Check that the figures appear when you open a copy of <code id="html-output">r-intro.html</code> in a different folder.</p>
       </details>
       <details id="doctor">
         <summary>How can I check my WRDS settings?</summary>
