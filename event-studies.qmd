@@ -46,7 +46,12 @@ idx_daily <- tbl(db, Id(schema = "comp", table = "idx_daily"))
 #| label: apple-setup
 #| include: false
 #| cache: true
-#| cache.vars: [apple_permno, apple_data, rets]
+#| cache.vars: [apple_events, apple_permno, apple_rets, apple_event_dates, apple_data, rets]
+apple_events <-
+  farr::apple_events |>
+  filter(event_date >= "2005-01-01",
+         end_event_date <= "2023-12-31")
+
 apple_permno <-
   stocknames |>
   filter(ticker == "AAPL") |>
@@ -60,7 +65,7 @@ apple_rets <-
   mutate(ret_mkt = ret - vwretd) |>
   select(permno, date, ret, ret_mkt, vol) |>
   filter(permno == apple_permno,
-         date >= "2005-01-01") |>
+         date >= "2005-01-01", date <= "2023-12-31") |>
   collect()
 
 apple_event_dates <-
@@ -92,7 +97,7 @@ rets <-
 #| fig-height: 3
 #| warning: false
 #| fig-cap: Apple returns
-#| fig-alt: Cumulative Apple raw returns, with event and non-event periods distinguished by colour.
+#| fig-alt: "Plot of cumulative returns for Apple stock from 2005 through 2023. Periods involving Apple media events are distinguished by colour from other periods but are difficult to discern at this scale. Cumulative returns increase substantially over the period."
 apple_data |>
   arrange(date) |>
   mutate(cumret = cumprod(1 + coalesce(ret, 0)),
@@ -103,6 +108,10 @@ apple_data |>
                   ymin = 0, fill = "Non-event")) +
   geom_ribbon(aes(ymax = if_else(is_event | switch, cumret, NA),
                   ymin = 0, fill = "Event")) +
+  scale_x_date(limits = as.Date(c("2005-01-01", "2023-12-31")),
+               breaks = seq(as.Date("2005-01-01"), as.Date("2023-01-01"),
+                            by = "3 years"), date_labels = "%Y",
+               expand = expansion(mult = 0.01)) +
   theme(legend.position = "inside", legend.position.inside = c(0.2, 0.8))
 ```
 
@@ -113,7 +122,7 @@ apple_data |>
 #| fig-height: 3
 #| warning: false
 #| fig-cap: 'Apple returns: "Zoomed in"'
-#| fig-alt: Cumulative Apple raw returns, with event and non-event periods distinguished by colour.
+#| fig-alt: "Plot of cumulative returns for Apple stock from September 2020 to December 2020. Periods involving Apple media events are distinguished by colour from other periods, and these are more clearly visible in this plot due to the change in scale from the previous plot. Cumulative returns are generally flat during this period."
 apple_data |>
   arrange(date) |>
   mutate(cumret = cumprod(1 + coalesce(ret, 0)),
@@ -164,17 +173,21 @@ kable(as.data.frame(table(rets$ret_mkt > 0)),
 rets |>
   ggplot(aes(x = event_date, y = ret_mkt)) +
   geom_point() +
-  geom_smooth(method = "lm", formula = "y ~ 1")
+  geom_smooth(method = "lm", formula = "y ~ 1") +
+  scale_x_date(limits = as.Date(c("2005-01-01", "2023-12-31")),
+               breaks = seq(as.Date("2005-01-01"), as.Date("2023-01-01"),
+                            by = "3 years"), date_labels = "%Y",
+               expand = expansion(mult = 0.01))
 ```
 
 ### Exercises
 
-1. How would you expect the plot to change if we used `cumret = exp(cumsum(log(1 + coalesce(ret, 0))))` in place of `cumret = cumprod(1 + coalesce(ret, 0))` in creating the plot above?
-Is there any reason to prefer one calculation over time other?
+1. How would you expect @fig-apple-rets (cumulative returns for Apple) to change if we used `cumret = exp(cumsum(log(1 + coalesce(ret, 0))))` in place of `cumret = cumprod(1 + coalesce(ret, 0))`?
+Is there any reason to prefer one calculation over the other?
 
 2. Do we get different results in this case if we use `cumret = cumprod(1 + ret)` (i.e., remove the `coalesce()` function)?
 If so, why?
-If not, would we always expect this to be case (e.g., for stocks other than Apple)?
+If not, would we always expect this to be the case (e.g., for stocks other than Apple)?
 
 ## Event studies and regulation
 
