@@ -338,20 +338,16 @@ Why or why not?
 Do your results broadly line up with those in Panel B of Figure 2 of @Nichols:2004tb?
 
 6. Calculate *AI* by year following the formula on p. 175 of @Ball:1968ub (there denoted as $II_0$).
-You may find it helpful to start with the code producing `plot_data` above.
-You may also find it helpful to use `pivot_wider()` to get information about portfolios in each year into a single row.
-Note that you will only be interested in rows at $t = 0$ (e.g., `filter(rel_td == 0)`).
+As in Exercise 3, start with `merged` and compound the monthly abnormal returns separately for each firm-year.
+Then use `filter(rel_td == 0)` to keep one observation per firm-year at $t = 0$.
+Assume that you invest the same initial amount in each firm.
+If you use `pivot_wider()` to put the good- and bad-news portfolios on one row per year, keep track of the number of firms in each portfolio.
 
 7. Calculate *NI* by year following the formula on p. 175 of @Ball:1968ub (there denoted as $NI_0$).
-Note that you will only be interested in rows at $t = 0$ (e.g., `filter(rel_td == 0)`).
+Use the same firm-level returns at $t = 0$ and the same initial weights as in Exercise 6.
 
 8. Using the data on *NI* and *AI* from above, create a plot of $AI/NI$ like that in Figure 2 of @Ball:2019wu.
 Do you observe similar results to those shown in Figure 2 of @Ball:2019wu?
-
-```{r}
-#| include: false
-dbDisconnect(db)
-```
 
 ```{r}
 #| include: false
