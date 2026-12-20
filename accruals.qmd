@@ -323,7 +323,7 @@ acc_data <-
          earn_decile = ntile(earn, 10),
          cfo_decile = ntile(cfo, 10),
          lead_earn_decile = ntile(lead_earn, 10),
-         sic2 = str_sub(as.character(sic), 1, 2))
+         sic2 = str_pad(as.character(sic %/% 100), width = 2, pad = "0"))
 
 ccm_link <-
   ccmxpf_lnkhist |>
