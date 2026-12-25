@@ -64,7 +64,7 @@ function showChapter() {
   for (const key of ["run-step", "code-tip", "example"]) byId(key).hidden = id === "mechanisms";
 
   const packages = ["iangow/farr", "knitr", "rmarkdown"];
-  if (local) packages.push("iangow/db2pqr", "RcppTOML");
+  if (local) packages.push("iangow/db2pqr");
   if (shared) packages.push(pg ? "RPostgres" : "duckdb");
   const extra = pg ? option.dataset.pgPackages : option.dataset.packages;
   if (extra) packages.push(...extra.split(" "));

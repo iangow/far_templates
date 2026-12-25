@@ -183,8 +183,9 @@ pak::pak(c("iangow/farr", "knitr", "rmarkdown",
       <details id="download">
         <summary>Download WRDS data for DuckDB</summary>
         <p>We recommend DuckDB for chapters that use WRDS. You download each table once as a Parquet file. After that, you can use it across chapters without connecting to WRDS.</p>
-        <p>Open <code>far_templates.Rproj</code> and run this in the R console. The chapter commands use the development versions of <code>farr</code> and <code>db2pq</code> on GitHub.</p>
-        <pre>pak::pak(c("iangow/farr", "iangow/db2pqr", "RcppTOML", "duckdb"))</pre>
+        <p>Open <code>far_templates.Rproj</code> and run this in the R console. The chapter data commands require the GitHub versions of <code>farr</code> and <code>db2pq</code>; these updates are not yet on CRAN.</p>
+        <pre>pak::pak(c("iangow/db2pqr", "iangow/farr", "duckdb"))</pre>
+        <p>The GitHub repository for the R package <code>db2pq</code> is called <code>db2pqr</code>. It installs the required TOML parser automatically. Restart R after updating packages.</p>
         <p>If you <a href="#local">already have Parquet files</a>, check those first.
         For a first download, choose <strong>File → New File → Text File</strong>. Save it as <code>.Renviron</code> next to <code>far_templates.Rproj</code>. If the file already exists, add only the missing settings.</p>
         <pre>DATA_DIR=./data
@@ -337,7 +338,7 @@ causal_diagram(edges)</pre>
       <details>
         <summary>R can't find a package or a chapter command</summary>
         <p>Open <code>far_templates.Rproj</code>, <a href="#chapter">choose your chapter</a> and install its <a href="#packages">R packages</a>. Restart R after updating packages.
-        The new chapter commands require the GitHub version of <code>farr</code>. The GitHub repository for the R package <code>db2pq</code> is called <code>db2pqr</code>.</p>
+        The chapter data commands require both GitHub packages from the <a href="#download">DuckDB setup</a>; the CRAN version of <code>db2pq</code> does not yet include them.</p>
       </details>
       <details>
         <summary>A figure fails to render or a plot label has missing characters</summary>

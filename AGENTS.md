@@ -14,7 +14,7 @@ For a course, follow the instructor's directions and AI policy.
 ## Check setup
 
 1. Install [R](https://cloud.r-project.org/) and [RStudio Desktop](https://posit.co/download/rstudio-desktop/). [Download the ZIP](https://github.com/iangow/far_templates/archive/refs/heads/main.zip), extract it and open `far_templates.Rproj`. The folder should contain `data_manifest.toml`, `book.bib` and the templates.
-2. Use the RStudio Console for R commands. If needed, run `install.packages("pak")`. Use the selected chapter's **R packages** link in the guide. The chapter data commands require the GitHub versions of `iangow/farr` and `iangow/db2pqr` plus `RcppTOML`. The latter repository installs the R package `db2pq`.
+2. Use the RStudio Console for R commands. If needed, run `install.packages("pak")`. Use the selected chapter's **R packages** link in the guide. The chapter data commands require the GitHub versions of `farr` (>= 1.2.0.9000) and `db2pq` (>= 0.0.5.9001), which are not yet on CRAN. Install both with `pak::pak(c("iangow/db2pqr", "iangow/farr"))` and restart R after updating. The `db2pqr` repository installs the R package `db2pq`, including its required `RcppTOML` dependency; no separate parser installation is needed.
 3. For a first trial, use the [Chapter 2 setup](https://iangow.github.io/far_templates/#first). No WRDS login or data directory is needed. Have the reader enter their name in `r-intro.qmd`, save and click **Render**. Check for their name and the first exercise about `cor_alt()` in `r-intro.pdf`. Skip the trial if their setup already works.
 
 ## DuckDB and WRDS

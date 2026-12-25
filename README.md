@@ -35,11 +35,15 @@ Chapter checks and downloads cover both the book examples and the exercises.
 Once you have downloaded a table, you can reuse it across chapters without connecting to WRDS.
 For background, see the [book's Parquet appendix](https://iangow.github.io/far_book/parquet-wrds.html).
 
-In the R console, install the development versions of `farr` and `db2pq` along with the packages for DuckDB and the chapter manifest.
+The chapter data commands require the GitHub versions of `farr` (>= 1.2.0.9000) and `db2pq` (>= 0.0.5.9001).
+These updates are not yet on CRAN. In the R console, install both packages and DuckDB:
 
 ```r
-pak::pak(c("iangow/farr", "iangow/db2pqr", "RcppTOML", "duckdb"))
+pak::pak(c("iangow/db2pqr", "iangow/farr", "duckdb"))
 ```
+
+The GitHub repository for the R package `db2pq` is called `db2pqr`.
+It installs the required TOML parser (`RcppTOML`) automatically. Restart R after updating packages.
 
 If you [already have the files](https://iangow.github.io/far_templates/#local), keep your existing `DATA_DIR`.
 If it's unset, run `db2pq::pq_data_dir()` in the R console, choose the folder containing `comp` and `crsp` and enter `project` to store the setting.
@@ -147,7 +151,7 @@ Instructors can [contact Ian Gow](mailto:iandgow@gmail.com) for suggested soluti
 The static site in `docs/` also works offline. Open `docs/index.html` to preview it.
 For example, `?chapter=pead` selects Chapter 14 and `?chapter=pead&source=postgresql` selects its PostgreSQL template.
 
-From the project folder, run `Rscript scripts/check_data_manifest.R` with `farr` and `RcppTOML` installed.
+From the project folder, run `Rscript scripts/check_data_manifest.R` with `farr` and `db2pq` installed (`db2pq` installs `RcppTOML`).
 The check reads the templates without executing them. With the book in `../far_book` (or the folder specified by `FAR_BOOK`), it also checks the combined table lists against the chapter sources.
 Keep direct WRDS tables from both sources in `[chapters]` and extra tables read inside `farr` functions in `[helpers]` in [data_manifest.toml](data_manifest.toml).
 When packages or tables change, run `Rscript scripts/check_data_manifest.R --write-guide` to refresh the chapter picker and rerun the check.
