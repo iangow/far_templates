@@ -84,6 +84,7 @@ function showChapter() {
   byId("data-link").hidden = byId("data-step").hidden = !local;
   byId("pg-link").hidden = byId("pg-step").hidden = !pg;
   byId("all-data").hidden = byId("all-link").hidden = pg;
+  byId("data-box-count").textContent = pg ? "the chapter setup box" : "one of the two boxes";
   const count = tables.length + (tables.length === 1 ? " WRDS table" : " WRDS tables");
   byId("table-count").textContent = "Check " + count + " ↓";
   byId("tables-intro").textContent = chapter + " uses " + count +

@@ -14,8 +14,8 @@
     document.documentElement.classList.toggle("dark",
       preference ? preference === "alternate" : systemDark.matches);
   </script>
-  <link rel="stylesheet" href="guide.css">
-  <script defer src="guide.js"></script>
+  <link rel="stylesheet" href="guide.css?v=2">
+  <script defer src="guide.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -64,8 +64,8 @@
   </div>
 
   <div class="sidebar">
-    <aside id="chapter" aria-label="Chapter guide">
-      <label for="choice">Find your chapter</label>
+    <aside id="chapter" aria-label="Set up for one chapter">
+      <label for="choice">Set up for one chapter</label>
       <!-- Generated package and table lists. See scripts/check_data_manifest.R. -->
       <select id="choice" disabled>
         <optgroup label="Foundations">
@@ -135,7 +135,7 @@
     </aside>
 
     <aside id="all-data" aria-labelledby="all-title">
-      <h2 id="all-title">All WRDS tables</h2>
+      <h2 id="all-title">Get data for all chapters</h2>
       <p>The list covers the worked examples and the exercises. After the <a href="#download">one-time setup</a>, you can check all 19 tables at once in the R console.</p>
       <pre>farr::check_data()</pre>
       <details>
@@ -196,7 +196,12 @@ WRDS_ID=your_wrds_username</pre>
         <pre>db2pq::wrds_check_credentials()</pre>
         <p>Enter your WRDS PostgreSQL password locally if prompted. After a successful test, the prompted password is saved in your PostgreSQL password file.
         Keep it out of <code>.Renviron</code> and the template. Look for <code>TRUE</code> under <code>ok</code>.</p>
-        <p>Now <a href="#chapter">choose a chapter</a> to get its tables<span id="all-link"> or <a href="#all-data">get all the WRDS tables</a></span>.</p>
+        <p>You only need to do this setup once. Next, choose <span id="data-box-count">one of the two boxes</span>
+        <span class="data-boxes-wide">on the right</span><span class="data-boxes-narrow">above</span>:</p>
+        <ul>
+          <li><a href="#chapter">Set up for one chapter</a> — select a chapter and check its WRDS tables.</li>
+          <li id="all-link"><a href="#all-data">Get data for all chapters</a> — download the missing tables for the whole book.</li>
+        </ul>
       </details>
       <details id="local">
         <summary>I already have Parquet files</summary>
